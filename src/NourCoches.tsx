@@ -15,10 +15,16 @@ const TRANSLATIONS = {
             ctaBook: '📲 احجز الآن عبر واتساب',
             ctaFleet: 'عرض أسطولنا ←',
             stat1: 'سيارة متوفرة',
-            stat2: 'متاح دائماً',
-            stat3: 'تقييم العملاء',
-            stat4: 'للمطار'
+            stat2: 'خدمة 24/7',
+            stat3: 'تقييم 5.0',
+            stat4: 'توصيل للمطار',
+            promoBadge: 'عروض حصرية 🔥',
+            available: 'متوفر:',
+            fuel: 'الوقود:',
+            diesel: 'ديزل',
+            petrol: 'بنزين'
         },
+
         promo: {
             banner: '🎁 عرض خاص: انقر لرؤية العروض ({cars}) للإيجار بخصومات تصل إلى 50%!',
             modalTitle: 'سيارات العرض الترويجي',
@@ -37,8 +43,12 @@ const TRANSLATIONS = {
             photos: '📷 صور',
             stock: 'متوفر',
             outOfStock: 'نفدت الكمية',
-            beforeDiscount: 'درهم / يوم (قبل الخصم)'
+            beforeDiscount: 'درهم / يوم (قبل الخصم)',
+            available: 'متوفر:',
+            fuelDiesel: 'ديزل',
+            fuelPetrol: 'بنزين'
         },
+
         whyUs: {
             title: 'لماذا نحن؟',
             subtitle1: 'تجربة VIP',
@@ -98,14 +108,20 @@ const TRANSLATIONS = {
             ctaBook: '📲 Réserver via WhatsApp',
             ctaFleet: 'Voir notre flotte ←',
             stat1: 'Voitures dispos',
-            stat2: 'Toujours dispo',
-            stat3: 'Avis clients',
-            stat4: 'Aéroport'
+            stat2: 'Service 24/7',
+            stat3: 'Note 5.0 ⭐',
+            stat4: 'Livraison Aéroport',
+            promoBadge: 'OFFRES EXCLUSIVES 🔥',
+            available: 'Dispo:',
+            fuel: 'Carburant:',
+            diesel: 'Diesel',
+            petrol: 'Essence'
         },
+
         promo: {
             banner: '🎁 Offre spéciale: Cliquez pour voir les offres ({cars}) avec jusqu\'à 50% de réduction!',
             modalTitle: 'Véhicules en Promotion',
-            modalDesc: 'Ces véhicules bénéficient d\'une réduction spéciale allant jusqu\'à 50% pour les locations de plus de 5 jours.',
+            modalDesc: 'Ces véhicules bénéficient d\'une réduction spéciale allant jusqu\'à 50% pour les locations de plus d\'une semaine.',
             badge: '🎁 OFFRE SPÉCIALE',
             ribbon: 'Véhicule en promotion! Cliquez pour réserver à prix réduit.',
         },
@@ -120,7 +136,10 @@ const TRANSLATIONS = {
             photos: '📷 Photos',
             stock: 'Dispo',
             outOfStock: 'Épuisé',
-            beforeDiscount: 'DH / Jour (Avant remise)'
+            beforeDiscount: 'DH / Jour (Avant remise)',
+            available: 'Dispo:',
+            fuelDiesel: 'Diesel',
+            fuelPetrol: 'Essence'
         },
         whyUs: {
             title: 'POURQUOI NOUS?',
@@ -362,6 +381,8 @@ function CarImageSlider({ mainImg, extraImages }: { mainImg: string, extraImages
     );
 }
 
+const NC_API = window.location.hostname === 'localhost' ? 'http://localhost:3001/api' : '/api';
+
 export default function NourCoches() {
     const [scrollY, setScrollY] = useState(0);
     const [navSolid, setNavSolid] = useState(false);
@@ -389,18 +410,48 @@ export default function NourCoches() {
         return current;
     };
 
+    // Common translations map for auto-localizing specs
+    const SPEC_MAP: any = {
+        "الناقل": { ar: "الناقل", fr: "Boîte", en: "Gearbox" },
+        "المحرك": { ar: "المحرك", fr: "Moteur", en: "Engine" },
+        "الأمان": { ar: "الأمان", fr: "Sécurité", en: "Safety" },
+        "أوتو/يدوي": { ar: "أوتو/يدوي", fr: "Manuelle/Auto", en: "Manual/Auto" },
+        "أوتوماتيك": { ar: "أوتوماتيك", fr: "Automatique", en: "Automatic" },
+        "يدوي": { ar: "يدوي", fr: "Manuelle", en: "Manual" },
+        "ديزل": { ar: "ديزل", fr: "Diesel", en: "Diesel" },
+        "بنزين": { ar: "بنزين", fr: "Essence", en: "Petrol" },
+        "ABS/ESP": { ar: "ABS/ESP", fr: "ABS/ESP", en: "ABS/ESP" },
+        "كامل الخصائص": { ar: "كامل الخصائص", fr: "Toutes Options", en: "Full Specs" },
+        "VIP": { ar: "VIP", fr: "VIP", en: "VIP" }
+    };
+
+    // Helper to get localized string from car objects (name/subtitle/specs)
+    const L = (val: any) => {
+        if (!val) return '';
+        // If it's a string (Admin put just Arabic), try to find it in the common map
+        if (typeof val === 'string') {
+            const mapped = SPEC_MAP[val];
+            if (mapped) return mapped[lang] || val;
+            return val; // Fallback to raw string
+        }
+        // If it's already an object (multilingual)
+        return val[lang] || val['en'] || val['fr'] || val['ar'] || '';
+    };
+
+
+
     useEffect(() => {
         localStorage.setItem('nc_lang', lang);
     }, [lang]);
 
     useEffect(() => {
         // Fetch Admin Data
-        fetch(`/api/data?_t=${Date.now()}`)
-
+        fetch(`${NC_API}/data?_t=${Date.now()}`)
             .then(res => res.json())
             .then(data => setDb(data))
             .catch(err => console.error('Failed to load DB:', err));
-
+    }, []);
+    useEffect(() => {
         // Scroll logic
         const onScroll = () => { setScrollY(window.scrollY); setNavSolid(window.scrollY > 80); };
         window.addEventListener('scroll', onScroll);
@@ -408,24 +459,74 @@ export default function NourCoches() {
     }, []);
 
     // Loader if backend data hasn't arrived
-    if (!db) {
-        return (
-            <div style={{ background: '#0a0a0a', height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2rem' }}>
-                <div style={{ width: 100, height: 100, animation: 'pulse 2s infinite' }}>
-                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M50 5 L92 25 V75 L50 95 L8 75 V25 L50 5Z" stroke="#d4af37" strokeWidth="2" strokeLinejoin="round" />
-                        <path d="M25 62 C25 58 30 52 45 52 H75 L85 58 L75 64 H25V62Z" fill="#d4af37" />
-                        <g fill="#d4af37">
-                            {[34, 42, 50, 58, 66].map((x, i) => (
-                                <path key={i} d={`M${x} 20 L${x + 2} 24 L${x + 6} 24 L${x + 3} 27 L${x + 4} 31 L${x} 29 L${x - 4} 31 L${x - 3} 27 L${x - 6} 24 L${x - 2} 24 Z`} />
-                            ))}
-                        </g>
-                    </svg>
+    if (!db) return (
+        <div style={{
+            background: '#050505',
+            height: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#d4af37',
+            position: 'relative',
+            overflow: 'hidden'
+        }}>
+            {/* Background Grain/Stars effect */}
+            <div style={{ position: 'absolute', inset: 0, opacity: 0.1, backgroundImage: 'radial-gradient(#fff 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+
+            <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', animation: 'fadeIn 1s ease' }}>
+                <div style={{
+                    width: 100, height: 100, margin: '0 auto 2rem',
+                    padding: '10px', background: 'rgba(212,175,55,0.05)',
+                    borderRadius: '24px', border: '1px solid rgba(212,175,55,0.2)',
+                    boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
+                    position: 'relative'
+                }}>
+                    <div style={{ position: 'absolute', inset: -5, borderRadius: '28px', border: '1px solid rgba(212,175,55,0.1)', animation: 'pulse 2s infinite' }} />
+                    <img src={logo} alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 0 10px rgba(212,175,55,0.4))' }} />
                 </div>
-                <div style={{ color: '#d4af37', fontFamily: t('font'), fontWeight: 800, fontSize: '1.2rem' }}>{lang === 'ar' ? 'تحميل...' : 'Chargement...'}</div>
+
+                <h1 style={{
+                    fontWeight: 900,
+                    fontSize: '2.2rem',
+                    letterSpacing: '1px',
+                    marginBottom: '0.4rem',
+                    lineHeight: 1.2,
+                    textTransform: 'uppercase'
+                }}>
+                    {lang === 'ar' ? 'نور كوتشيس' : 'Nour Coches'}
+                </h1>
+
+                <div style={{
+                    fontSize: '0.7rem',
+                    letterSpacing: '4px',
+                    color: 'rgba(255,255,255,0.4)',
+                    fontWeight: 800,
+                    textTransform: 'uppercase',
+                    marginBottom: '2.5rem'
+                }}>
+                    Luxury Car Rental - Tanger
+                </div>
+
+                <div style={{
+                    width: 40, height: 2,
+                    background: 'linear-gradient(90deg, transparent, #d4af37, transparent)',
+                    margin: '0 auto 1.5rem',
+                    animation: 'shimmer 2s infinite'
+                }} />
+
+                <div style={{
+                    fontWeight: 700,
+                    fontSize: '0.65rem',
+                    letterSpacing: '2px',
+                    color: 'rgba(212,175,55,0.6)',
+                    textTransform: 'uppercase'
+                }}>
+                    Chargement...
+                </div>
             </div>
-        );
-    }
+        </div>
+    );
 
     // Dynamic WhatsApp Function
     const WA_MSG = encodeURIComponent(lang === 'ar' ? "مرحباً نور كوتشيس! أود حجز سيارة. ما هي المواعيد المتاحة؟" : "Bonjour Nour Coches ! Je souhaite réserver une voiture. Quelles sont vos disponibilités ?");
@@ -446,15 +547,45 @@ export default function NourCoches() {
                 {/* PROMOTION BANNER */}
                 {db?.promoCars?.length > 0 && (
                     <div onClick={() => setShowPromoModal(true)} style={{
-                        background: 'linear-gradient(90deg, #b8860b, #d4af37, #b8860b)',
-                        backgroundSize: '200%', animation: 'shimmer 3s linear infinite',
-                        color: '#000', textAlign: 'center', padding: '0.4rem',
-                        fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.5px',
-                        cursor: 'pointer'
+                        background: 'linear-gradient(90deg, #b8860b, #e5c05c, #d4af37, #e5c05c, #b8860b)',
+                        backgroundSize: '200%', animation: 'shimmer 4s linear infinite',
+                        color: '#000', textAlign: 'center',
+                        padding: '0.8rem 1rem',
+                        fontSize: '1rem', fontWeight: 900,
+                        cursor: 'pointer',
+                        position: 'relative',
+                        overflow: 'hidden',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '1rem',
+                        boxShadow: '0 4px 30px rgba(212,175,55,0.3)',
                     }}>
-                        {t('promo.banner').replace('{cars}', db.promoCars.map((c: any) => `🎁 ${c.name.split(' ')[0]}`).join(' ، '))}
+                        <div style={{
+                            background: '#000', color: '#d4af37',
+                            padding: '0.2rem 0.6rem', borderRadius: '4px',
+                            fontSize: '0.7rem', textTransform: 'uppercase',
+                            animation: 'glow 1.5s ease-in-out infinite',
+                            whiteSpace: 'nowrap'
+                        }}>
+                            {lang === 'ar' ? 'عروض حصرية' : 'OFFRES EXCLUSIVES'}
+                        </div>
+
+                        <div style={{
+                            display: 'flex',
+                            whiteSpace: 'nowrap',
+                            animation: t('dir') === 'rtl' ? 'marquee 8s ease-in-out infinite alternate' : 'marquee 8s ease-in-out infinite alternate'
+                        }}>
+                            {t('promo.banner').replace('{cars}', db.promoCars.map((c: any) => `🎁 ${L(c.name).split(' ')[0]}`).join(' ، '))}
+                        </div>
+
+
+                        <div style={{ fontSize: '1.2rem', animation: 'bounceSmall 2s infinite' }}>
+                            {t('dir') === 'rtl' ? '←' : '→'}
+                        </div>
                     </div>
                 )}
+
 
                 <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 2rem', height: navSolid ? '70px' : '88px', transition: 'all 0.45s ease' }}>
                     {/* Logo */}
@@ -488,9 +619,9 @@ export default function NourCoches() {
                             />
                         </div>
                         {/* Brand Name - Hidden on mobile if logo is too big */}
-                        <div style={{ display: 'block' }}>
-                            <div style={{ fontWeight: 900, fontSize: '1.2rem', letterSpacing: '0.5px', color: '#d4af37', lineHeight: 1.1 }}>{lang === 'ar' ? 'نور كوتشيس' : 'Nour Coches'}</div>
-                            <div style={{ fontSize: '0.5rem', letterSpacing: '2px', color: 'rgba(255,255,255,0.35)', marginTop: 3, fontWeight: 700, textTransform: 'uppercase' }}>Luxury Car Rental · Tanger</div>
+                        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                            <div style={{ fontWeight: 900, fontSize: '1.25rem', letterSpacing: '0.5px', color: '#d4af37', lineHeight: 1.2 }}>{lang === 'ar' ? 'نور كوتشيس' : 'Nour Coches'}</div>
+                            <div style={{ fontSize: '0.52rem', letterSpacing: '2px', color: 'rgba(255,255,255,0.4)', marginTop: 1, fontWeight: 700, textTransform: 'uppercase' }}>Luxury Car Rental - Tanger</div>
                         </div>
                     </a>
 
@@ -628,7 +759,7 @@ export default function NourCoches() {
             </nav>
 
             {/* ═══════════════════ HERO ═══════════════════ */}
-            <section ref={heroRef} className="hero-section" style={{ height: '100vh', minHeight: 600, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
+            <section ref={heroRef} className="hero-section" style={{ minHeight: '100vh', height: 'auto', position: 'relative', display: 'flex', alignItems: 'center', transition: 'all 0.3s' }}>
                 <div style={{
                     position: 'absolute', inset: 0,
                     backgroundImage: `url(https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1600&q=80)`,
@@ -637,15 +768,20 @@ export default function NourCoches() {
                     filter: 'brightness(0.28) saturate(0.8)',
                     willChange: 'transform',
                 }} />
-                <div style={{ position: 'absolute', inset: 0, background: t('dir') === 'rtl' ? 'linear-gradient(to left, rgba(0,0,0,0.85) 50%, transparent)' : 'linear-gradient(to right, rgba(0,0,0,0.85) 50%, transparent)' }} />
-                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(transparent, #0a0a0a)' }} />
+                {/* Background Stars/Grain layer */}
+                <div style={{ position: 'absolute', inset: 0, opacity: 0.15, backgroundImage: 'radial-gradient(#fff 1px, transparent 0)', backgroundSize: '60px 60px', zIndex: 1 }} />
+                <div style={{ position: 'absolute', inset: 0, background: t('dir') === 'rtl' ? 'linear-gradient(to left, rgba(0,0,0,0.85) 50%, transparent)' : 'linear-gradient(to right, rgba(0,0,0,0.85) 50%, transparent)', zIndex: 1 }} />
+                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '40%', background: 'linear-gradient(transparent, #0a0a0a)', zIndex: 1 }} />
 
                 <div className="hero-content" style={{
-                    position: 'relative', zIndex: 2, paddingTop: '180px',
+                    position: 'relative', zIndex: 2,
+                    paddingTop: 'clamp(100px, 15vh, 180px)',
+                    paddingBottom: '60px',
                     paddingRight: t('dir') === 'rtl' ? 'clamp(1.5rem,8vw,8rem)' : '1.5rem',
                     paddingLeft: t('dir') === 'rtl' ? '1.5rem' : 'clamp(1.5rem,8vw,8rem)',
                     maxWidth: 900
                 }}>
+
 
                     <div style={{
                         display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -674,7 +810,7 @@ export default function NourCoches() {
                         {t('hero.desc')}
                     </p>
 
-                    <div className="flex-container" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', animation: 'fadeInUp 1s 0.5s ease both' }}>
+                    <div className="flex-container" style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', animation: 'fadeInUp 1s 0.5s ease both' }}>
                         <button onClick={() => { setBookingCar({ name: t('booking.generic'), price: 0 }); setBookingDays(1); setCustomerName(''); setCustomerPhone(''); }} style={{
                             background: 'linear-gradient(45deg,#b8860b,#d4af37)',
                             color: '#000', padding: '1rem 2.5rem', borderRadius: 10,
@@ -697,9 +833,34 @@ export default function NourCoches() {
                             onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.borderColor = 'rgba(255,255,255,0.17)'; el.style.color = '#fff'; }}>
                             {t('hero.ctaFleet')}
                         </a>
+
+                        {db?.promoCars?.length > 0 && (
+                            <div
+                                onClick={() => setShowPromoModal(true)}
+                                style={{
+                                    background: '#000',
+                                    color: '#d4af37',
+                                    padding: '0.6rem 1.2rem',
+                                    borderRadius: '12px',
+                                    fontSize: '0.9rem',
+                                    fontWeight: 900,
+                                    border: '1px solid #d4af37',
+                                    cursor: 'pointer',
+                                    animation: 'glow 1.5s infinite, bounceSmall 2s infinite',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                    boxShadow: '0 0 20px rgba(212,175,55,0.15)'
+                                }}
+                            >
+                                <span style={{ width: 8, height: 8, background: '#d4af37', borderRadius: '50%', boxShadow: '0 0 10px #d4af37' }}></span>
+                                {t('hero.promoBadge')}
+                            </div>
+                        )}
                     </div>
 
-                    <div style={{ display: 'flex', gap: '3rem', marginTop: '3.5rem', flexWrap: 'wrap', animation: 'fadeIn 1s 0.7s ease both' }}>
+
+                    <div className="hero-stats" style={{ display: 'flex', gap: '3rem', marginTop: '3rem', flexWrap: 'wrap', animation: 'fadeIn 1s 0.7s ease both' }}>
                         {[
                             ['+56', t('hero.stat1')],
                             ['24/7', t('hero.stat2')],
@@ -736,7 +897,13 @@ export default function NourCoches() {
 
                     {/* Grid */}
                     <div className="fleet-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
-                        {[...db.fleet].sort((a: any, b: any) => a.price - b.price).map((car: any) => (
+                        {[...db.fleet].sort((a: any, b: any) => {
+                            const aIsPromo = db.promoCars.some((p: any) => p.name === a.name);
+                            const bIsPromo = db.promoCars.some((p: any) => p.name === b.name);
+                            if (aIsPromo && !bIsPromo) return -1;
+                            if (!aIsPromo && bIsPromo) return 1;
+                            return a.price - b.price;
+                        }).map((car: any) => (
                             <div key={car.id}
                                 style={{
                                     background: '#121212', borderRadius: 22,
@@ -770,7 +937,7 @@ export default function NourCoches() {
                                         {car.category}
                                     </div>
                                     {/* Promoted badge on image */}
-                                    {db?.promoCars?.some((p: any) => p.name === car.name) && (
+                                    {db?.promoCars?.some((p: any) => L(p.name) === L(car.name)) && (
                                         <div style={{
                                             position: 'absolute', bottom: 14, left: 14,
                                             background: 'linear-gradient(135deg, #b8860b, #d4af37)',
@@ -787,45 +954,43 @@ export default function NourCoches() {
 
                                 {/* Info */}
                                 <div className="fleet-card" style={{ padding: '1.6rem' }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                                        <h3 style={{ fontWeight: 800, fontSize: '1.25rem', margin: 0 }}>
-                                            {db?.promoCars?.some((p: any) => p.name === car.name) && <span style={{ marginRight: '4px' }}>🎁</span>}
-                                            {car.name}
+                                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 4 }}>
+                                        <h3 style={{
+                                            fontWeight: 900, fontSize: '1.2rem', margin: 0,
+                                            whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+                                            maxWidth: '100%'
+                                        }}>
+                                            {db?.promoCars?.some((p: any) => L(p.name) === L(car.name)) && <span style={{ marginRight: '4px' }}>🎁</span>}
+                                            {L(car.name)}
                                         </h3>
-                                        {/* Stock Indicator */}
-                                        {(() => {
-                                            const stockSpec = car.specs?.find((s: any) => s.label === 'متوفر' || s.label === 'Dispo' || s.label === 'In Stock');
-                                            const qty = stockSpec ? parseInt(stockSpec.value) : NaN;
-                                            const outOfStock = !isNaN(qty) && qty === 0;
-                                            const inStock = !isNaN(qty) && qty > 0;
-                                            if (!inStock && !outOfStock) return null;
-                                            return (
-                                                <div style={{
-                                                    display: 'flex', alignItems: 'center', gap: '0.35rem',
-                                                    padding: '0.25rem 0.65rem', borderRadius: 20,
-                                                    background: outOfStock ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)',
-                                                    border: `1px solid ${outOfStock ? 'rgba(239,68,68,0.35)' : 'rgba(34,197,94,0.35)'}`,
-                                                    fontSize: '0.72rem', fontWeight: 800,
-                                                    color: outOfStock ? '#f87171' : '#4ade80',
-                                                    letterSpacing: '0.3px',
-                                                    flexShrink: 0,
-                                                }}>
-                                                    <span style={{
-                                                        width: 7, height: 7, borderRadius: '50%',
-                                                        background: outOfStock ? '#ef4444' : '#22c55e',
-                                                        boxShadow: `0 0 6px 2px ${outOfStock ? 'rgba(239,68,68,0.6)' : 'rgba(34,197,94,0.6)'}`,
-                                                        animation: outOfStock ? 'none' : 'pulse 2s infinite',
-                                                        display: 'inline-block',
-                                                    }} />
-                                                    {outOfStock ? t('fleet.outOfStock') : `${t('fleet.stock')} · ${qty}`}
-                                                </div>
-                                            );
-                                        })()}
                                     </div>
-                                    <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.9rem', marginBottom: '1.2rem', marginTop: 4 }}>{car.subtitle}</p>
+
+                                    <p style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.9rem', marginBottom: '1.2rem', marginTop: 4, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                                        {L(car.subtitle)}
+
+                                        {/* Simplified Elegant Status - Now Inline */}
+                                        <span style={{
+                                            display: 'inline-flex', alignItems: 'center', gap: '6px',
+                                            padding: '2px 8px', borderRadius: 20,
+                                            background: car.count > 0 ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
+                                            border: `1px solid ${car.count > 0 ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.2)'}`,
+                                            fontSize: '0.65rem', fontWeight: 800,
+                                            color: car.count > 0 ? '#4ade80' : '#f87171',
+                                            whiteSpace: 'nowrap'
+                                        }}>
+                                            <span style={{
+                                                width: 5, height: 5, borderRadius: '50%',
+                                                background: car.count > 0 ? '#22c55e' : '#ef4444',
+                                                boxShadow: `0 0 6px ${car.count > 0 ? '#22c55e' : '#ef4444'}`,
+                                                animation: car.count > 0 ? 'pulse 2s infinite' : 'none'
+                                            }} />
+                                            {car.count > 0 ? t('fleet.stock') : t('fleet.outOfStock')}
+                                        </span>
+                                    </p>
+
 
                                     {/* Promotion Ribbon */}
-                                    {db?.promoCars?.some((p: any) => p.name === car.name) && (
+                                    {db?.promoCars?.some((p: any) => L(p.name) === L(car.name)) && (
                                         <div
                                             onClick={(e) => { e.stopPropagation(); setShowPromoModal(true); }}
                                             style={{
@@ -852,15 +1017,25 @@ export default function NourCoches() {
                                     {/* Specs */}
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: '1.4rem' }}>
                                         {car.specs.map((s: any) => (
-                                            <div key={s.label} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 10, padding: '0.5rem 0.75rem' }}>
-                                                <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)', fontWeight: 600, marginBottom: 2 }}>{s.label}</div>
-                                                <div style={{ fontSize: '0.95rem', color: '#fff', fontWeight: 700 }}>{s.value}</div>
+                                            <div key={L(s.label)} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 10, padding: '0.5rem 0.75rem' }}>
+                                                <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)', fontWeight: 600, marginBottom: 2 }}>{L(s.label)}</div>
+                                                <div style={{ fontSize: '0.95rem', color: '#fff', fontWeight: 700 }}>{L(s.value)}</div>
                                             </div>
                                         ))}
                                     </div>
 
+
+                                    {/* Minimal Footer Info */}
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginTop: '1rem', opacity: 0.6 }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.75rem', fontWeight: 700 }}>
+                                            <span>⛽</span> {car.fuel === 'diesel' ? t('fleet.fuelDiesel') : t('fleet.fuelPetrol')}
+                                        </div>
+                                        {car.count > 0 && <span style={{ fontSize: '0.7rem' }}>• {car.count} {t('fleet.available')}</span>}
+                                    </div>
+
+
                                     {/* Action Buttons */}
-                                    <div className="btn-group" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', position: 'relative' }}>
+                                    <div className="btn-group" style={{ display: 'flex', gap: '0.8rem', marginTop: '1.5rem', flexWrap: 'wrap', position: 'relative' }}>
                                         <button
                                             onClick={() => { setBookingCar(car); setBookingDays(1); setCustomerName(''); setCustomerPhone(''); }}
                                             style={{
@@ -892,7 +1067,7 @@ export default function NourCoches() {
                                             </button>
                                         )}
                                         {/* Animated Promo Button for specific cars */}
-                                        {db?.promoCars?.some((p: any) => p.name === car.name) && (
+                                        {db?.promoCars?.some((p: any) => L(p.name) === L(car.name)) && (
                                             <button
                                                 onClick={(e) => { e.stopPropagation(); setShowPromoModal(true); }}
                                                 style={{
@@ -940,7 +1115,7 @@ export default function NourCoches() {
                                 [t('whyUs.rating'), '4.9/5']
                             ].map(([l, v]) => (
                                 <div key={l}>
-                                    <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#d4af37', marginBottom: 4 }}>{v}</div>
+                                    <div style={{ fontWeight: 900, fontSize: '1.5rem', color: '#d4af37', marginBottom: 4 }}>{v}</div>
                                     <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.4)', fontWeight: 600 }}>{l}</div>
                                 </div>
                             ))}
@@ -1072,12 +1247,14 @@ export default function NourCoches() {
                                 padding: '0.9rem 1.8rem', borderRadius: 10, textDecoration: 'none',
                                 fontWeight: 800, fontSize: '1rem',
                                 transition: 'all 0.3s',
+                                direction: 'ltr', display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center'
                             }}
                                 onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.transform = 'translateY(-3px)'; el.style.boxShadow = '0 12px 28px rgba(212,175,55,0.4)'; }}
                                 onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.transform = ''; el.style.boxShadow = ''; }}>
-                                📲 {p.display}
+                                <span>📲</span> {p.display}
                             </a>
                         ))}
+
                     </div>
                 </div>
             </section>
@@ -1109,7 +1286,10 @@ export default function NourCoches() {
                         <div style={{ width: 50, height: 50, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <img src={logo} alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                         </div>
-                        <div style={{ fontWeight: 900, fontSize: '1.2rem', letterSpacing: '1px', color: '#d4af37' }}>{lang === 'ar' ? 'نور كوتشيس' : 'Nour Coches'}</div>
+                        <div style={{ display: 'flex', flexDirection: 'column' }}>
+                            <div style={{ fontWeight: 900, fontSize: '1.2rem', letterSpacing: '1px', color: '#d4af37', lineHeight: 1.2 }}>{lang === 'ar' ? 'نور كوتشيس' : 'Nour Coches'}</div>
+                            <div style={{ fontSize: '0.45rem', letterSpacing: '2px', color: 'rgba(255,255,255,0.25)', fontWeight: 700, textTransform: 'uppercase' }}>Luxury Car Rental - Tanger</div>
+                        </div>
                     </div>
                     <div style={{ color: 'rgba(255,255,255,0.22)', fontSize: '0.8rem', letterSpacing: '2px' }}>{t('footer.about')}</div>
                     <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -1151,10 +1331,11 @@ export default function NourCoches() {
 
                     <div style={{
                         background: '#111', border: '1px solid rgba(212,175,55,0.3)',
-                        borderRadius: 24, padding: '3rem 2rem', maxWidth: 900, width: '100%',
+                        borderRadius: 24, padding: '3rem 2rem', maxWidth: 1400, width: '100%',
                         position: 'relative', boxShadow: '0 30px 60px rgba(0,0,0,0.8)',
                         maxHeight: '90vh', overflowY: 'auto'
                     }} onClick={e => e.stopPropagation()}>
+
 
                         <button onClick={() => setShowPromoModal(false)} style={{
                             position: 'absolute', top: '1.5rem', left: t('dir') === 'rtl' ? '1.5rem' : 'auto', right: t('dir') !== 'rtl' ? '1.5rem' : 'auto',
@@ -1173,41 +1354,93 @@ export default function NourCoches() {
                             </p>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: '2rem' }}>
-                            {db.promoCars.map((car: any) => (
-                                <div key={car.id} style={{ background: '#1a1a1a', borderRadius: 18, border: '1px solid rgba(212,175,55,0.15)', overflow: 'hidden' }}>
-                                    <div style={{ width: '100%', height: 200 }}>
+                        <div className="promo-modal-grid" style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))',
+                            gap: '1.5rem'
+                        }}>
+                            {db.promoCars.map((car: any, idx: number) => (
+                                <div key={car.id} style={{
+                                    background: '#1a1a1a',
+                                    borderRadius: 18,
+                                    border: '1px solid rgba(212,175,55,0.15)',
+                                    overflow: 'hidden',
+                                    position: 'relative',
+                                    animation: `fadeInUp 0.6s ${idx * 0.1}s ease both`
+                                }}>
+                                    {/* Red Promo Badge */}
+                                    <div style={{
+                                        position: 'absolute', top: 15, right: -35,
+                                        background: '#ff3b3b', color: '#fff',
+                                        padding: '0.4rem 3rem', fontWeight: 900, fontSize: '0.7rem',
+                                        transform: 'rotate(45deg)', zIndex: 10,
+                                        boxShadow: '0 4px 10px rgba(255,59,59,0.3)',
+                                        textTransform: 'uppercase', letterSpacing: '1px'
+                                    }}>
+                                        PROMO -50%
+                                    </div>
+
+                                    <div style={{ width: '100%', height: 180 }}>
                                         <CarImageSlider mainImg={car.img} extraImages={car.images} />
                                     </div>
-                                    <div style={{ padding: '1.5rem' }}>
-                                        <h3 style={{ fontWeight: 800, fontSize: '1.2rem', marginBottom: '0.3rem' }}>{car.name}</h3>
-                                        <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.9rem', marginBottom: '1.2rem' }}>{car.subtitle}</p>
+                                    <div style={{ padding: '1.2rem' }}>
+                                        <h3 style={{ fontWeight: 800, fontSize: '1.1rem', marginBottom: '0.2rem' }}>{L(car.name)}</h3>
+                                        <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                                            {L(car.subtitle)}
 
-                                        <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: '1rem' }}>
-                                            <span style={{ fontWeight: 900, fontSize: '1.8rem', color: '#d4af37' }}>{car.price}</span>
-                                            <span style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.85rem' }}>{t('fleet.beforeDiscount')}</span>
+                                            {/* Status in Promo Modal */}
+                                            <span style={{
+                                                display: 'inline-flex', alignItems: 'center', gap: '6px',
+                                                padding: '2px 8px', borderRadius: 20,
+                                                background: car.count > 0 ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
+                                                border: `1px solid ${car.count > 0 ? 'rgba(34,197,94,0.2)' : 'rgba(239,68,68,0.2)'}`,
+                                                fontSize: '0.6rem', fontWeight: 800,
+                                                color: car.count > 0 ? '#4ade80' : '#f87171',
+                                                whiteSpace: 'nowrap'
+                                            }}>
+                                                <span style={{
+                                                    width: 5, height: 5, borderRadius: '50%',
+                                                    background: car.count > 0 ? '#22c55e' : '#ef4444',
+                                                    boxShadow: `0 0 6px ${car.count > 0 ? '#22c55e' : '#ef4444'}`,
+                                                    animation: car.count > 0 ? 'pulse 2s infinite' : 'none'
+                                                }} />
+                                                {car.count > 0 ? t('fleet.stock') : t('fleet.outOfStock')}
+                                            </span>
+                                        </p>
+
+
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: '1rem' }}>
+                                            <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#ff3b3b', animation: 'pulse 1.5s infinite' }} />
+                                            <span style={{ fontWeight: 900, fontSize: '1.6rem', color: '#d4af37' }}>{car.price}</span>
+                                            <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.75rem', textDecoration: 'line-through' }}>{Math.round(car.price * 2)} DH</span>
                                         </div>
 
-                                        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-                                            {car.specs.map((s: any) => (
-                                                <span key={s.label} style={{ background: 'rgba(255,255,255,0.05)', padding: '0.3rem 0.6rem', borderRadius: 4, fontSize: '0.8rem', color: 'rgba(255,255,255,0.7)' }}>
-                                                    {s.label}: <strong>{s.value}</strong>
+                                        <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '1.2rem', flexWrap: 'wrap' }}>
+                                            {(car.specs || []).slice(0, 3).map((s: any) => (
+                                                <span key={L(s.label)} style={{ background: 'rgba(255,255,255,0.05)', padding: '0.2rem 0.5rem', borderRadius: 4, fontSize: '0.7rem', color: 'rgba(255,255,255,0.6)' }}>
+                                                    {L(s.value)}
                                                 </span>
                                             ))}
                                         </div>
+
 
                                         <button
                                             onClick={() => { setBookingCar(car); setBookingDays(1); setCustomerName(''); setCustomerPhone(''); setShowPromoModal(false); }}
                                             style={{
                                                 display: 'block', width: '100%', border: 'none', cursor: 'pointer',
                                                 background: 'linear-gradient(45deg,#b8860b,#d4af37)', color: '#000',
-                                                padding: '0.8rem', borderRadius: 10, fontWeight: 800, fontSize: '0.95rem',
-                                            }}>
+                                                padding: '0.7rem', borderRadius: 8, fontWeight: 800, fontSize: '0.9rem',
+                                                transition: 'all 0.3s'
+                                            }}
+                                            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.02)'}
+                                            onMouseLeave={e => e.currentTarget.style.transform = ''}
+                                        >
                                             {t('fleet.book')}
                                         </button>
                                     </div>
                                 </div>
                             ))}
+
                         </div>
                     </div>
                 </div>
@@ -1234,8 +1467,9 @@ export default function NourCoches() {
                     </button>
 
                     <h2 style={{ color: '#d4af37', fontSize: '1.8rem', fontWeight: 900, marginBottom: '1.5rem', textAlign: 'center' }}>
-                        {galleryCar.name}
+                        {L(galleryCar.name)}
                     </h2>
+
 
                     {/* Main Image View */}
                     <div style={{ position: 'relative', width: '100%', maxWidth: 900, height: '60vh', background: '#000', borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(212,175,55,0.2)', boxShadow: '0 20px 50px rgba(0,0,0,0.5)' }} onClick={e => e.stopPropagation()}>
@@ -1299,8 +1533,9 @@ export default function NourCoches() {
                         <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                             <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>🎫</div>
                             <h2 style={{ fontWeight: 900, fontSize: '1.6rem', color: '#d4af37', marginBottom: '0.3rem' }}>{t('booking.title')}</h2>
-                            <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem' }}>{bookingCar.name}</p>
+                            <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem' }}>{L(bookingCar.name)}</p>
                         </div>
+
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
                             <div>
@@ -1319,11 +1554,17 @@ export default function NourCoches() {
                             <div>
                                 <label style={{ display: 'block', fontSize: '0.85rem', color: 'rgba(255,255,255,0.4)', marginBottom: '0.5rem' }}>{t('booking.phone')}</label>
                                 <input
-                                    type="tel"
-                                    placeholder={t('booking.phonePlh')}
+                                    type="text"
+                                    placeholder="+212 ..."
                                     value={customerPhone}
                                     onChange={e => setCustomerPhone(e.target.value)}
-                                    style={{ width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, padding: '0.8rem 1rem', color: '#fff', outline: 'none', transition: 'border 0.3s', textAlign: 'left', direction: 'ltr' }}
+                                    style={{
+                                        width: '100%', background: 'rgba(255,255,255,0.05)',
+                                        border: '1px solid rgba(255,255,255,0.1)',
+                                        borderRadius: 12, padding: '0.8rem 1rem',
+                                        color: '#fff', fontSize: '1rem', outline: 'none',
+                                        direction: 'ltr', textAlign: 'left'
+                                    }}
                                     onFocus={e => e.target.style.borderColor = '#d4af37'}
                                     onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
                                 />
@@ -1395,7 +1636,11 @@ export default function NourCoches() {
                 @keyframes fadeInLeft { from{opacity:0;transform:translateX(-24px)} to{opacity:1;transform:none} }
                 @keyframes fadeInUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
                 @keyframes bounceSmall { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+                @keyframes marquee { 0% { transform: translateX(5%) } 100% { transform: translateX(-5%) } }
+                @keyframes marqueeMobile { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+                @keyframes glow { 0%,100%{ opacity: 1; transform: scale(1) } 50%{ opacity: 0.7; transform: scale(1.1) } }
                 * { box-sizing: border-box; margin: 0; padding: 0; }
+
                 html { scroll-behavior: smooth; }
                 body { overflow-x: hidden; font-family: ${t('font')}; }
                 ::-webkit-scrollbar { width: 6px; }
@@ -1414,9 +1659,11 @@ export default function NourCoches() {
                   
                   section { padding: 4rem 1.5rem !important; }
                   .hero-section { height: auto !important; min-height: 100vh !important; display: block !important; }
-                  .hero-content { padding: 180px 1.5rem 60px !important; text-align: center; max-width: 100% !important; margin: 0 auto; }
+                  .hero-content { padding: 160px 1.5rem 80px !important; text-align: center; max-width: 100% !important; margin: 0 auto; }
                   .hero-content p { margin: 1.5rem auto !important; }
                   .hero-content .flex-container { justify-content: center !important; }
+                  .hero-stats { justify-content: center !important; gap: 2rem !important; }
+
 
                   .fleet-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 0.8rem !important; }
                   .fleet-card { padding: 1rem !important; }
@@ -1433,6 +1680,11 @@ export default function NourCoches() {
                   
                   .modal-content { padding: 2rem 1.2rem !important; }
                   .promo-grid { grid-template-columns: 1fr !important; }
+                  .promo-modal-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
+                }
+
+                @media (min-width: 1200px) {
+                  .promo-modal-grid { grid-template-columns: repeat(4, 1fr) !important; }
                 }
 
 

@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Production Data
+public/uploads/*
+!public/uploads/.gitkeep
+backend/db.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -6,9 +6,51 @@
   },
   "fleet": [
     {
+      "id": 1771958808456,
+      "name": {
+        "ar": "كوبرا فورمينتور",
+        "fr": "Cupra Formentor",
+        "en": "Cupra Formentor"
+      },
+      "subtitle": {
+        "ar": "SUV فاخرة بسقف بانورامي",
+        "fr": "SUV Luxe Panoramique",
+        "en": "Luxury Panoramic SUV"
+      },
+      "category": "فخمة",
+      "badge": "👑 مميزة",
+      "price": 600,
+      "img": "/uploads/1771958820718-Capture_d'Ã©cran_2026-02-24_184632.png",
+      "color": "#d4af37",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "count": 2,
+      "fuel": "diesel"
+    },
+    {
       "id": 101,
-      "name": "كيا بيكانتو (Kia Picanto)",
-      "subtitle": "اقتصادية وشعبية بامتياز",
+      "name": {
+        "ar": "كيا بيكانتو",
+        "fr": "Kia Picanto",
+        "en": "Kia Picanto"
+      },
+      "subtitle": {
+        "ar": "اقتصادية وشعبية بامتياز",
+        "fr": "Économique et populaire",
+        "en": "Economic and popular"
+      },
       "category": "سيارة ترويجية",
       "price": 200,
       "img": "/uploads/1771792668421-Screenshot_63.png",
@@ -27,14 +69,540 @@
         }
       ],
       "color": "#dc2626",
-      "badge": "💰 اقتصادية"
+      "badge": "💰 اقتصادية",
+      "count": 5,
+      "fuel": "diesel"
     },
     {
       "id": 102,
-      "name": "فيات 500 (Fiat 500)",
-      "subtitle": "أيقونة الأناقة الإيطالية",
+      "name": {
+        "ar": "فيات 500",
+        "fr": "Fiat 500",
+        "en": "Fiat 500"
+      },
+      "subtitle": {
+        "ar": "أيقونة الأناقة الإيطالية",
+        "fr": "Icône de l'élégance italienne",
+        "en": "Italian style icon"
+      },
       "category": "سيارة ترويجية",
       "price": 220,
+      "img": "/uploads/1771957447823-ChatGPT_Image_24_fÃ©vr._2026,_18_23_53.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#facc15",
+      "images": [],
+      "badge": "⭐ الأكثر إيجاراً",
+      "count": 4,
+      "fuel": "diesel"
+    },
+    {
+      "id": 1771794312740,
+      "name": {
+        "ar": "داسيا لوجان 2026",
+        "fr": "Dacia Logan 2026",
+        "en": "Dacia Logan 2026"
+      },
+      "subtitle": {
+        "ar": "نجمة المدينة المفضلة",
+        "fr": "Star de la ville",
+        "en": "City star"
+      },
+      "category": "اقتصادية",
+      "badge": "⭐ الأكثر إيجاراً",
+      "price": 240,
+      "img": "/uploads/1771794376456-Screenshot_67.png",
+      "color": "#d4af37",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "count": 10,
+      "fuel": "diesel"
+    },
+    {
+      "id": 6,
+      "name": {
+        "ar": "رينو كليو 5",
+        "fr": "Renault Clio 5",
+        "en": "Renault Clio 5"
+      },
+      "subtitle": {
+        "ar": "أناقة فرنسية في كل طريق",
+        "fr": "Élégance française",
+        "en": "French elegance"
+      },
+      "category": "اقتصادية",
+      "badge": "⭐ الأكثر إيجاراً",
+      "price": 250,
+      "img": "/images/renault.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#eab308",
+      "images": [],
+      "count": 15,
+      "fuel": "diesel"
+    },
+    {
+      "id": 7,
+      "name": {
+        "ar": "أوبل كورسا",
+        "fr": "Opel Corsa",
+        "en": "Opel Corsa"
+      },
+      "subtitle": {
+        "ar": "مدمجة ورشيقية جداً",
+        "fr": "Compacte et agile",
+        "en": "Compact and agile"
+      },
+      "category": "مدينة",
+      "badge": "🏙️ حضرية",
+      "price": 250,
+      "img": "/uploads/1771792498188-Screenshot_62.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#ec4899",
+      "count": 5,
+      "fuel": "diesel"
+    },
+    {
+      "id": 8,
+      "name": {
+        "ar": "داسيا داستر",
+        "fr": "Dacia Duster",
+        "en": "Dacia Duster"
+      },
+      "subtitle": {
+        "ar": "قوية ومناسبة لكل التضاريس",
+        "fr": "Robuste et polyvalente",
+        "en": "Robust and versatile"
+      },
+      "category": "SUV",
+      "badge": "💰 اقتصادية",
+      "price": 250,
+      "img": "/images/dacia.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#14b8a6",
+      "images": [],
+      "count": 5,
+      "fuel": "diesel"
+    },
+    {
+      "id": 1771792773002,
+      "name": {
+        "ar": "داسيا سانديرو 2026",
+        "fr": "Dacia Sandero 2026",
+        "en": "Dacia Sandero 2026"
+      },
+      "subtitle": {
+        "ar": "عصرية وعملية للمدينة",
+        "fr": "Moderne et pratique",
+        "en": "Modern and practical"
+      },
+      "category": "اقتصادية",
+      "badge": "⭐ الأكثر إيجاراً",
+      "price": 250,
+      "img": "/uploads/1771792890450-Screenshot_66.png",
+      "color": "#d4af37",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "count": 2,
+      "fuel": "diesel"
+    },
+    {
+      "id": 5,
+      "name": {
+        "ar": "بيجو 208",
+        "fr": "Peugeot 208",
+        "en": "Peugeot 208"
+      },
+      "subtitle": {
+        "ar": "تصميم فريد وجذاب للغاية",
+        "fr": "Design captivant",
+        "en": "Captivating design"
+      },
+      "category": "مدينة",
+      "badge": "✨ تصميم فاخر",
+      "price": 300,
+      "img": "/uploads/1771957324611-Screenshot_49.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#d4af37",
+      "images": [],
+      "count": 10,
+      "fuel": "diesel"
+    },
+    {
+      "id": 4,
+      "name": {
+        "ar": "سيات ليون",
+        "fr": "Seat Leon",
+        "en": "Seat Leon"
+      },
+      "subtitle": {
+        "ar": "رياضية وجريئة على الطريق",
+        "fr": "Sportive et audacieuse",
+        "en": "Sporty and bold"
+      },
+      "category": "مدمجة",
+      "badge": "⚡ رياضية",
+      "price": 350,
+      "img": "/uploads/1771792622058-Screenshot_64.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#c2410c",
+      "count": 5,
+      "fuel": "diesel"
+    },
+    {
+      "id": 1771812063637,
+      "name": {
+        "ar": "هيونداي أكسنت",
+        "fr": "Hyundai Accent",
+        "en": "Hyundai Accent"
+      },
+      "subtitle": {
+        "ar": "أناقة السيدان والراحة التامة",
+        "fr": "Élégance et confort",
+        "en": "Elegance and comfort"
+      },
+      "category": "سيدان",
+      "badge": "✨ فل أوبسيون",
+      "price": 350,
+      "img": "/uploads/1771814554209-Screenshot_74.png",
+      "color": "#1d4ed8",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "count": 10,
+      "fuel": "diesel"
+    },
+    {
+      "id": 3,
+      "name": {
+        "ar": "فولكس فاجن تي-روك",
+        "fr": "VW T-Roc",
+        "en": "VW T-Roc"
+      },
+      "subtitle": {
+        "ar": "سيارة دفع رباعي مدمجة",
+        "fr": "SUV compact dynamique",
+        "en": "Dynamic compact SUV"
+      },
+      "category": "SUV",
+      "badge": "🔥 الأكثر طلباً",
+      "price": 400,
+      "img": "/uploads/1771792311245-Screenshot_60.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#2563eb",
+      "count": 5,
+      "fuel": "diesel"
+    },
+    {
+      "id": 1771812146225,
+      "name": {
+        "ar": "هيونداي i30",
+        "fr": "Hyundai i30",
+        "en": "Hyundai i30"
+      },
+      "subtitle": {
+        "ar": "سيارة المدينة الكاملة",
+        "fr": "Compacte Premium",
+        "en": "Premium Compact"
+      },
+      "category": "مدينة فاخرة",
+      "badge": "⚙️ فل أوبسيون",
+      "price": 400,
+      "img": "/uploads/1771814562309-Screenshot_73.png",
+      "color": "#3b82f6",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "count": 5,
+      "fuel": "diesel"
+    },
+    {
+      "id": 2,
+      "name": {
+        "ar": "أودي A3 سبورت باك",
+        "fr": "Audi A3 Sportback",
+        "en": "Audi A3 Sportback"
+      },
+      "subtitle": {
+        "ar": "التكنولوجيا الألمانية الفاخرة",
+        "fr": "Technologie allemande",
+        "en": "German technology"
+      },
+      "category": "رياضية",
+      "badge": "🇩🇪 ألماني",
+      "price": 550,
+      "img": "/uploads/1771792350251-Screenshot_61.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#7c3aed",
+      "count": 2,
+      "fuel": "diesel"
+    },
+    {
+      "id": 1771812095173,
+      "name": {
+        "ar": "هيونداي توكسون 2026",
+        "fr": "Hyundai Tucson 2026",
+        "en": "Hyundai Tucson 2026"
+      },
+      "subtitle": {
+        "ar": "SUV فاخرة بسقف بانورامي",
+        "fr": "SUV Luxe Panoramique",
+        "en": "Luxury Panoramic SUV"
+      },
+      "category": "SUV فاخرة",
+      "badge": "🌟 جديد 2026",
+      "price": 750,
+      "img": "/uploads/1771814171898-Screenshot_72.png",
+      "color": "#6366f1",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "count": 3,
+      "fuel": "diesel"
+    },
+    {
+      "id": 1,
+      "name": {
+        "ar": "رينج روفر سبورت",
+        "fr": "Range Rover Sport",
+        "en": "Range Rover Sport"
+      },
+      "subtitle": {
+        "ar": "ملك سيارات الدفع الرباعي",
+        "fr": "Le Roi des SUV",
+        "en": "The King of SUVs"
+      },
+      "category": "Luxury",
+      "badge": "👑 مميزة",
+      "price": 1200,
+      "img": "/uploads/1771792736226-Screenshot_65.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتوماتيك"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "VIP"
+        }
+      ],
+      "color": "#059669",
+      "count": 2,
+      "fuel": "diesel"
+    }
+  ],
+  "promoCars": [
+    {
+      "id": 101,
+      "name": {
+        "ar": "كيا بيكانتو",
+        "fr": "Kia Picanto",
+        "en": "Kia Picanto"
+      },
+      "subtitle": {
+        "ar": "اقتصادية وشعبية بامتياز",
+        "fr": "Économique et populaire",
+        "en": "Economic and popular"
+      },
+      "category": "سيارة ترويجية",
+      "price": 180,
+      "img": "/uploads/1771792668421-Screenshot_63.png",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "المحرك",
+          "value": "ديزل"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "color": "#dc2626",
+      "badge": "💰 اقتصادية",
+      "count": 5,
+      "fuel": "diesel"
+    },
+    {
+      "id": 102,
+      "name": {
+        "ar": "فيات 500",
+        "fr": "Fiat 500",
+        "en": "Fiat 500"
+      },
+      "subtitle": {
+        "ar": "أيقونة الأناقة الإيطالية",
+        "fr": "Icône de l'élégance italienne",
+        "en": "Italian style icon"
+      },
+      "category": "سيارة ترويجية",
+      "price": 200,
       "img": "/uploads/1771791546617-Screenshot_27.png",
       "specs": [
         {
@@ -52,363 +620,30 @@
       ],
       "color": "#facc15",
       "images": [],
-      "badge": "⭐ الأكثر إيجاراً"
-    },
-    {
-      "id": 1771794312740,
-      "name": "داسيا لوجان 2026 (Dacia Logan)",
-      "subtitle": "نجمة المدينة (5 متوفرة)",
-      "category": "اقتصادية",
       "badge": "⭐ الأكثر إيجاراً",
-      "price": 240,
-      "img": "/uploads/1771794376456-Screenshot_67.png",
-      "color": "#d4af37",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "5"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ]
+      "count": 4,
+      "fuel": "diesel"
     },
     {
-      "id": 6,
-      "name": "رينو كليو 5 (Renault Clio 5)",
-      "subtitle": "نجمة المدينة (10 متوفرة)",
-      "category": "اقتصادية",
-      "badge": "⭐ الأكثر إيجاراً",
-      "price": 250,
-      "img": "/images/renault.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "10"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#eab308",
-      "images": []
-    },
-    {
-      "id": 7,
-      "name": "أوبل كورسا (Opel Corsa)",
-      "subtitle": "مدمجة ورشيقة (8 متوفرة)",
-      "category": "مدينة",
-      "badge": "🏙️ حضرية",
-      "price": 250,
-      "img": "/uploads/1771792498188-Screenshot_62.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "8"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#ec4899"
-    },
-    {
-      "id": 8,
-      "name": "داسيا داستر (Dacia Duster)",
-      "subtitle": "قوية ومناسبة لكل الطرق (10 متوفرة)",
-      "category": "متعددة الاستخدامات",
-      "badge": "💰 اقتصادية",
-      "price": 250,
-      "img": "/images/dacia.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "10"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#14b8a6",
-      "images": []
-    },
-    {
-      "id": 1771792773002,
-      "name": "داسيا سانديرو 2026 (Dacia Sandero)",
-      "subtitle": "قوية ومناسبة لكل الطرق (3 متوفرة)",
-      "category": "متعددة الاستخدامات",
-      "badge": "⭐ الأكثر إيجاراً",
-      "price": 250,
-      "img": "/uploads/1771792890450-Screenshot_66.png",
-      "color": "#d4af37",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "3"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "name": "بيجو 208 (Peugeot 208)",
-      "subtitle": "تصميم عصري وجذاب (10 متوفرة)",
-      "category": "مدينة",
-      "badge": "✨ تصميم فاخر",
-      "price": 300,
-      "img": "/uploads/1771816771224-Screenshot_40.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "10"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#d4af37",
-      "images": []
-    },
-    {
-      "id": 4,
-      "name": "سيات ليون (Seat Leon)",
-      "subtitle": "رياضية وجريئة (5 متوفرة)",
-      "category": "مدمجة",
-      "badge": "⚡ رياضية",
-      "price": 350,
-      "img": "/uploads/1771792622058-Screenshot_64.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "5"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#c2410c"
-    },
-    {
-      "id": 1771812063637,
-      "name": "هيونداي أكسنت (Hyundai Accent)",
-      "subtitle": "سيارة المدينة الأنيقة · فل أوبسيون ديزل",
-      "category": "سيدان",
-      "badge": "✨ فل أوبسيون",
-      "price": 350,
-      "img": "/uploads/1771814554209-Screenshot_74.png",
-      "color": "#1d4ed8",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "4"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "name": "فولكس فاجن تي-روك (VW T-Roc)",
-      "subtitle": "سيارة دفع رباعي مدمجة وديناميكية (5 متوفرة)",
-      "category": "دفع رباعي",
-      "badge": "🔥 الأكثر طلباً",
-      "price": 400,
-      "img": "/uploads/1771792311245-Screenshot_60.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "5"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#2563eb"
-    },
-    {
-      "id": 1771812146225,
-      "name": "هيونداي i30 (Hyundai i30)",
-      "subtitle": "سيارة المدينة الكاملة · فل أوبسيون ديزل",
-      "category": "مدينة فاخرة",
-      "badge": "⚙️ فل أوبسيون",
-      "price": 400,
-      "img": "/uploads/1771814562309-Screenshot_73.png",
-      "color": "#3b82f6",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "3"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "أودي A3 سبورت باك (Audi A3)",
-      "subtitle": "التكنولوجيا الألمانية (5 متوفرة)",
-      "category": "رياضية",
-      "badge": "🇩� ألماني",
-      "price": 550,
-      "img": "/uploads/1771792350251-Screenshot_61.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "5"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#7c3aed"
-    },
-    {
-      "id": 1771812095173,
-      "name": "هيونداي توكسون 2026 (Hyundai Tucson)",
-      "subtitle": "SUV فاخرة بتقنية 2026 · سقف بانورامي وجلد فاخر",
-      "category": "SUV فاخرة",
-      "badge": "🌟 جديد 2026",
-      "price": 750,
-      "img": "/uploads/1771814171898-Screenshot_72.png",
-      "color": "#6366f1",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "2"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ]
-    },
-    {
-      "id": 1,
-      "name": "رينج روفر سبورت (Range Rover Sport)",
-      "subtitle": "أفضل سيارة دفع رباعي فخمة (3 متوفرة)",
-      "category": "سيارات دفع رباعي فاخرة",
+      "id": 1771899182361.7651,
+      "name": {
+        "ar": "رينج روفر سبورت",
+        "fr": "Range Rover Sport",
+        "en": "Range Rover Sport"
+      },
+      "subtitle": {
+        "ar": "ملك سيارات الدفع الرباعي",
+        "fr": "Le Roi des SUV",
+        "en": "The King of SUVs"
+      },
+      "category": "Luxury",
       "badge": "👑 مميزة",
-      "price": 1200,
+      "price": 960,
       "img": "/uploads/1771792736226-Screenshot_65.png",
       "specs": [
         {
           "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "3"
+          "value": "أوتوماتيك"
         },
         {
           "label": "المحرك",
@@ -416,72 +651,28 @@
         },
         {
           "label": "الأمان",
-          "value": "ABS/ESP"
+          "value": "VIP"
         }
       ],
-      "color": "#059669"
-    }
-  ],
-  "promoCars": [
-    {
-      "id": 101,
-      "name": "كيا بيكانتو (Kia Picanto)",
-      "subtitle": "اقتصادية وشعبية بامتياز",
-      "category": "سيارة ترويجية",
-      "price": 200,
-      "img": "/uploads/1771792668421-Screenshot_63.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#dc2626",
-      "badge": "💰 اقتصادية"
+      "color": "#059669",
+      "count": 2,
+      "fuel": "diesel"
     },
     {
-      "id": 102,
-      "name": "فيات 500 (Fiat 500)",
-      "subtitle": "أيقونة الأناقة الإيطالية",
-      "category": "سيارة ترويجية",
-      "price": 220,
-      "img": "/uploads/1771791546617-Screenshot_27.png",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ],
-      "color": "#facc15",
-      "images": [
-        "/uploads/1771791564995-Screenshot_26.png",
-        "/uploads/1771791577053-Screenshot_25.png"
-      ],
-      "badge": "⭐ الأكثر إيجاراً"
-    },
-    {
-      "id": 1771872452007,
-      "name": "هيونداي توكسون 2026 (Hyundai Tucson)",
-      "subtitle": "SUV فاخرة بتقنية 2026 · سقف بانورامي وجلد فاخر",
+      "id": 1771899191284.258,
+      "name": {
+        "ar": "هيونداي توكسون 2026",
+        "fr": "Hyundai Tucson 2026",
+        "en": "Hyundai Tucson 2026"
+      },
+      "subtitle": {
+        "ar": "SUV فاخرة بسقف بانورامي",
+        "fr": "SUV Luxe Panoramique",
+        "en": "Luxury Panoramic SUV"
+      },
       "category": "SUV فاخرة",
       "badge": "🌟 جديد 2026",
-      "price": 750,
+      "price": 600,
       "img": "/uploads/1771814171898-Screenshot_72.png",
       "color": "#6366f1",
       "specs": [
@@ -490,10 +681,6 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "متوفر",
-          "value": "2"
-        },
-        {
           "label": "المحرك",
           "value": "ديزل"
         },
@@ -501,35 +688,9 @@
           "label": "الأمان",
           "value": "ABS/ESP"
         }
-      ]
-    },
-    {
-      "id": 1771872691604.4336,
-      "name": "هيونداي i30 (Hyundai i30)",
-      "subtitle": "سيارة المدينة الكاملة · فل أوبسيون ديزل",
-      "category": "مدينة فاخرة",
-      "badge": "⚙️ فل أوبسيون",
-      "price": 320,
-      "img": "/uploads/1771814562309-Screenshot_73.png",
-      "color": "#3b82f6",
-      "specs": [
-        {
-          "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "متوفر",
-          "value": "3"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
-          "label": "الأمان",
-          "value": "ABS/ESP"
-        }
-      ]
+      ],
+      "count": 3,
+      "fuel": "diesel"
     }
   ]
 }

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 
 const ADMIN_USER = 'admin';
 const ADMIN_PASS = '6543210';
+const NC_API = window.location.hostname === 'localhost' ? 'http://localhost:3001/api' : '/api';
 
 function LoginScreen({ onLogin }: { onLogin: () => void }) {
     const [username, setUsername] = useState('');
@@ -61,8 +62,8 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
                             filter: 'drop-shadow(0 0 12px rgba(212,175,55,0.5))',
                         }} />
                     </div>
-                    <div style={{ fontWeight: 900, fontSize: '1.4rem', color: '#d4af37', letterSpacing: '1px' }}>نور كوتشيس</div>
-                    <div style={{ fontSize: '0.6rem', letterSpacing: '3px', color: 'rgba(255,255,255,0.3)', marginTop: 4, fontWeight: 700 }}>ADMIN PANEL</div>
+                    <div style={{ fontWeight: 900, fontSize: '1.6rem', color: '#d4af37', letterSpacing: '1px', lineHeight: 1.2 }}>نور كوتشيس</div>
+                    <div style={{ fontSize: '0.65rem', letterSpacing: '4px', color: 'rgba(255,255,255,0.4)', marginTop: 8, fontWeight: 800, textTransform: 'uppercase' }}>Luxury Car Rental - Tanger</div>
                 </div>
 
                 {/* Login card */}
@@ -173,8 +174,7 @@ export default function Admin() {
     if (!authed) return <LoginScreen onLogin={() => setAuthed(true)} />;
 
     useEffect(() => {
-        fetch(`/api/data?_t=${Date.now()}`)
-
+        fetch(`${NC_API}/data?_t=${Date.now()}`)
             .then(res => res.json())
             .then(json => {
                 setData(json);
@@ -190,60 +190,112 @@ export default function Admin() {
     const handleSave = async () => {
         setSaving(true);
         try {
-            await fetch('/api/data', {
-
+            await fetch(`${NC_API}/data`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
             });
-            alert('تم الحفظ بنجاح! (Saved successfully)');
+            alert('✅ تم الحفظ بنجاح!');
         } catch (err) {
-            alert('حدث خطأ أثناء الحفظ');
+            alert('❌ حدث خطأ أثناء الحفظ');
         }
         setSaving(false);
     };
 
-    if (loading) return <div style={{ color: '#fff', padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif' }}>جاري التحميل...</div>;
+    if (loading) return <div style={{ background: '#0a0a0a', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#d4af37', fontSize: '1.5rem', fontWeight: 900 }}>جارٍ التحميل...</div>;
     if (!data) return <div style={{ color: '#fff', padding: '2rem' }}>Error loading data.</div>;
 
     return (
-        <div dir="rtl" style={{ background: '#0a0a0a', color: '#fff', fontFamily: "'Cairo', sans-serif", minHeight: '100vh', padding: '2rem' }}>
-            <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', borderBottom: '1px solid #333', paddingBottom: '1rem' }}>
-                    <h1 style={{ color: '#d4af37' }}>لوحة التحكم - نور كوتشيس (Admin Panel)</h1>
-                    <div>
-                        <a href="/" style={{ color: '#aaa', textDecoration: 'none', marginRight: '1rem' }}>← العودة للموقع (Back to site)</a>
-                        <button onClick={handleSave} disabled={saving} style={{ background: '#d4af37', color: '#000', border: 'none', padding: '0.8rem 1.5rem', borderRadius: 8, fontWeight: 'bold', cursor: 'pointer' }}>
-                            {saving ? 'جارٍ الحفظ...' : '💾 حفظ التعديلات (Save All Changes)'}
+        <div dir="rtl" style={{ background: '#080808', color: '#fff', fontFamily: "'Cairo', sans-serif", minHeight: '100vh', paddingBottom: '5rem' }}>
+            <style>{`
+                input::placeholder { color: rgba(255,255,255,0.2) !important; }
+                .admin-section { animation: fadeIn 0.5s ease both; }
+                .save-btn:active { transform: scale(0.95) !important; }
+            `}</style>
+
+            {/* STICKY TOP BAR */}
+            <div style={{
+                position: 'sticky', top: 0, zIndex: 100,
+                background: 'rgba(10,10,10,0.8)', backdropFilter: 'blur(15px)',
+                borderBottom: '1px solid rgba(212,175,55,0.2)',
+                padding: '1rem 2rem'
+            }}>
+                <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                        <img src="/images/logo.png" style={{ height: 40 }} alt="Logo" />
+                        <div>
+                            <h1 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#d4af37', margin: 0 }}>لوحة التحكم الذكية</h1>
+                            <p style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.4)', margin: 0 }}>تحديث بيانات نور كوتشيس فوراً</p>
+                        </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                        <a href="/" style={{ color: '#aaa', textDecoration: 'none', fontSize: '0.85rem', fontWeight: 700 }}>🏠 الموقع</a>
+                        <button
+                            onClick={handleSave}
+                            className="save-btn"
+                            disabled={saving}
+                            style={{
+                                background: 'linear-gradient(45deg, #b8860b, #d4af37)',
+                                color: '#000', border: 'none', padding: '0.8rem 2rem',
+                                borderRadius: 12, fontWeight: 900, cursor: 'pointer',
+                                boxShadow: '0 8px 24px rgba(212,175,55,0.3)',
+                                transition: 'all 0.3s'
+                            }}
+                        >
+                            {saving ? 'جارٍ الحفظ...' : '💾 حفظ الكل'}
                         </button>
                         <button onClick={() => { sessionStorage.removeItem('nc_admin_auth'); setAuthed(false); }} style={{
-                            background: 'rgba(239,68,68,0.12)', color: '#f87171',
-                            border: '1px solid rgba(239,68,68,0.25)',
-                            padding: '0.8rem 1.2rem', borderRadius: 8,
-                            fontWeight: 700, cursor: 'pointer', fontSize: '0.85rem',
-                        }}>
-                            🔒 خروج
-                        </button>
+                            background: 'rgba(239,68,68,0.1)', color: '#f87171', border: 'none',
+                            padding: '0.8rem 1rem', borderRadius: 12, cursor: 'pointer', fontSize: '0.85rem'
+                        }}>🔒 خروج</button>
                     </div>
+                </div>
+            </div>
+
+            <div style={{ maxWidth: 1200, margin: '2rem auto', padding: '0 1rem' }}>
+                {/* QUICK STATS */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem', marginBottom: '3rem' }}>
+                    {[
+                        ['<span style="font-size: 1.3rem">🚗</span> الأسطول', data.fleet.length, '#d4af37'],
+                        ['<span style="font-size: 1.3rem">🎁</span> العروض', data.promoCars.length, '#f87171'],
+                        ['<span style="font-size: 1.3rem">📞</span> الهواتف', Object.keys(data.phones).length, '#3b82f6'],
+                        ['<span style="font-size: 1.3rem">🌐</span> الحالة', 'متصل', '#22c55e']
+                    ].map(([l, v, c]) => (
+                        <div key={l as string} style={{ background: '#111', padding: '1.2rem', borderRadius: 20, border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }}>
+                            <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)', fontWeight: 800, marginBottom: 5 }} dangerouslySetInnerHTML={{ __html: l as string }} />
+                            <div style={{ fontSize: '1.5rem', fontWeight: 900, color: c as string }}>{v}</div>
+                        </div>
+                    ))}
+
                 </div>
 
                 {/* PHONES SECTION */}
-                <section style={{ background: '#111', padding: '1.5rem', borderRadius: 12, marginBottom: '2rem', border: '1px solid #222' }}>
-                    <h2 style={{ marginBottom: '1rem' }}>📱 أرقام الهواتف (Phone Numbers)</h2>
-                    <div style={{ display: 'flex', gap: '1rem' }}>
+                <section className="admin-section" style={{ background: '#111', padding: '2rem', borderRadius: 24, marginBottom: '3rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+                    <h2 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <span style={{ fontSize: '1.5rem' }}>📱</span> قنوات التواصل
+                    </h2>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem' }}>
                         {['phone1', 'phone2', 'phone3'].map(k => (
-                            <div key={k} style={{ flex: 1 }}>
-                                <label style={{ display: 'block', marginBottom: '0.5rem', color: '#888' }}>{k}</label>
+                            <div key={k}>
+                                <label style={{ display: 'block', marginBottom: '0.6rem', color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', fontWeight: 700 }}>الرقم الرئيسي ({k})</label>
                                 <input
                                     type="text"
                                     value={data.phones[k]}
                                     onChange={e => setData({ ...data, phones: { ...data.phones, [k]: e.target.value } })}
-                                    style={{ width: '100%', padding: '0.8rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 6 }}
+                                    style={{
+                                        width: '100%', padding: '1rem', background: '#000',
+                                        border: '1px solid #222', color: '#fff', borderRadius: 12,
+                                        outline: 'none', direction: 'ltr', textAlign: 'left'
+                                    }}
+                                    placeholder="+212 ..."
                                 />
+
                             </div>
                         ))}
                     </div>
                 </section>
+
 
                 {/* CARS EDITOR COMPONENT */}
                 <CarListEditor
@@ -292,8 +344,22 @@ function CarListEditor({ title, cars, onChange, customAction }: { title: string,
     };
 
     const addCar = () => {
-        onChange([...cars, { id: Date.now(), name: 'سيارة جديدة', subtitle: '', category: '', badge: '', price: 0, img: '', color: '#d4af37', specs: [] }]);
+        onChange([{
+            id: Date.now(),
+            name: { ar: 'سيارة جديدة', fr: 'Nouvelle voiture', en: 'New Car' },
+            subtitle: { ar: '', fr: '', en: '' },
+            category: 'اقتصادية', badge: '⭐ جديد', price: 250, img: '', color: '#d4af37',
+            specs: [
+                { label: 'الناقل', value: 'أوتو/يدوي' },
+                { label: 'المحرك', value: 'ديزل' },
+                { label: 'الأمان', value: 'ABS/ESP' }
+            ],
+            count: 1, fuel: 'diesel'
+        }, ...cars]);
     };
+
+
+
 
     const removeCar = (index: number) => {
         if (!confirm('هل أنت متأكد من حذف هذه السيارة؟')) return;
@@ -301,203 +367,207 @@ function CarListEditor({ title, cars, onChange, customAction }: { title: string,
     };
 
     return (
-        <section style={{ background: '#111', padding: '1.5rem', borderRadius: 12, marginBottom: '2rem', border: '1px solid #222' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                <h2>{title}</h2>
-                <button onClick={addCar} style={{ background: '#22c55e', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: 6, cursor: 'pointer' }}>➕ إضافة سيارة</button>
+        <section className="admin-section" style={{ background: '#111', padding: '2rem', borderRadius: 24, marginBottom: '3rem', border: '1px solid rgba(255,255,255,0.05)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
+                <h2 style={{ fontSize: '1.8rem', fontWeight: 900 }}>{title}</h2>
+                <button onClick={addCar} style={{
+                    background: '#22c55e', color: '#fff', border: 'none',
+                    padding: '0.8rem 1.5rem', borderRadius: 12, fontWeight: 800,
+                    cursor: 'pointer', boxShadow: '0 8px 16px rgba(34,197,94,0.2)'
+                }}>➕ إضافة سيارة جديدة</button>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr',
+                gap: '2.5rem',
+                maxWidth: '900px',
+                margin: '0 auto'
+            }}>
+
+
                 {cars.map((car, i) => (
-                    <div key={car.id} style={{ background: '#1a1a1a', padding: '1.5rem', borderRadius: 8, border: '1px solid #333', position: 'relative' }}>
-                        <div style={{ position: 'absolute', top: 10, left: 10, display: 'flex', gap: '0.5rem' }}>
-                            {customAction && (
-                                <button
-                                    onClick={() => customAction.onClick(car, i)}
-                                    style={{ background: `rgba(212,175,55,0.1)`, border: `1px solid ${customAction.color}`, color: customAction.color, padding: '0.3rem 0.8rem', borderRadius: 4, cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '5px', transition: 'all 0.2s' }}
-                                    onMouseEnter={e => e.currentTarget.style.background = customAction.color}
-                                    onMouseLeave={e => e.currentTarget.style.background = `rgba(212,175,55,0.1)`}
-                                >
-                                    {customAction.label}
-                                </button>
-                            )}
-                            <button onClick={() => removeCar(i)} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '0.3rem 0.8rem', borderRadius: 4, cursor: 'pointer' }}>🗑️ حذف</button>
-                        </div>
-
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-                            <div>
-                                <label style={{ display: 'block', fontSize: '0.8rem', color: '#888', marginBottom: 4 }}>الاسم (Name)</label>
-                                <input type="text" value={car.name} onChange={e => updateCar(i, 'name', e.target.value)} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #444', color: '#fff', borderRadius: 4 }} />
+                    <div key={car.id} style={{
+                        background: '#141414', padding: '1.2rem', borderRadius: 24,
+                        border: '1px solid rgba(255,255,255,0.06)', position: 'relative',
+                        transition: 'all 0.3s', boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
+                    }}>
+                        {/* HEADER: Title & Actions */}
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', paddingBottom: '0.8rem', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <span style={{ fontSize: '1.2rem' }}>🚗</span>
+                                <div style={{ fontWeight: 900, fontSize: '1.1rem', color: '#fff' }}>{typeof car.name === 'object' ? car.name.ar : car.name}</div>
                             </div>
-                            <div>
-                                <label style={{ display: 'block', fontSize: '0.8rem', color: '#888', marginBottom: 4 }}>الوصف أو العدد (Subtitle)</label>
-                                <input type="text" value={car.subtitle} onChange={e => updateCar(i, 'subtitle', e.target.value)} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #444', color: '#fff', borderRadius: 4 }} />
-                            </div>
-                            <div>
-                                <label style={{ display: 'block', fontSize: '0.8rem', color: '#888', marginBottom: 4 }}>السعر (Price)</label>
-                                <input type="number" value={car.price} onChange={e => updateCar(i, 'price', Number(e.target.value))} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #444', color: '#fff', borderRadius: 4 }} />
-                            </div>
-                            <div>
-                                <label style={{ display: 'block', fontSize: '0.8rem', color: '#888', marginBottom: 4 }}>الصورة (Image Upload/URL)</label>
-                                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                                    <input type="text" value={car.img} onChange={e => updateCar(i, 'img', e.target.value)} style={{ flex: 1, padding: '0.6rem', background: '#000', border: '1px solid #444', color: '#fff', borderRadius: 4 }} placeholder="Image URL / Path..." />
+                            <div style={{ display: 'flex', gap: '0.6rem' }}>
+                                {customAction && (
                                     <button
-                                        onClick={() => {
-                                            const fileInput = document.createElement('input');
-                                            fileInput.type = 'file';
-                                            fileInput.accept = 'image/*';
-                                            fileInput.onchange = async (e: any) => {
-                                                const file = e.target.files[0];
-                                                if (!file) return;
-                                                const formData = new FormData();
-                                                formData.append('image', file);
-                                                try {
-                                                    const res = await fetch('/api/upload', {
-                                                        method: 'POST',
-                                                        body: formData
-                                                    });
+                                        onClick={() => customAction.onClick(car, i)}
+                                        title={customAction.label}
+                                        style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)', color: '#d4af37', width: 34, height: 34, borderRadius: 10, cursor: 'pointer', transition: 'all 0.2s' }}
+                                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(212,175,55,0.2)'}
+                                        onMouseLeave={e => e.currentTarget.style.background = 'rgba(212,175,55,0.1)'}
+                                    >⭐</button>
+                                )}
+                                <button onClick={() => removeCar(i)} title="حذف" style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', color: '#f87171', width: 34, height: 34, borderRadius: 10, cursor: 'pointer', transition: 'all 0.2s' }}
+                                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(239,68,68,0.2)'}
+                                    onMouseLeave={e => e.currentTarget.style.background = 'rgba(239,68,68,0.1)'}
+                                >🗑️</button>
+                            </div>
+                        </div>
 
-                                                    const data = await res.json();
-                                                    if (data.url) updateCar(i, 'img', data.url);
-                                                } catch (err) {
-                                                    alert('Upload failed!');
-                                                }
-                                            };
-                                            fileInput.click();
-                                        }}
-                                        style={{ background: '#3b82f6', color: '#fff', border: 'none', padding: '0 0.8rem', borderRadius: 4, cursor: 'pointer', fontWeight: 'bold' }}
-                                    >
-                                        تحميل (Upload)
-                                    </button>
+                        <div style={{ display: 'flex', gap: '1.2rem' }}>
+                            {/* LEFT: Image Section */}
+                            <div style={{ width: 150, flexShrink: 0 }}>
+                                <div style={{
+                                    width: '100%', height: 110, background: '#000',
+                                    borderRadius: 16, overflow: 'hidden', border: '1px solid #222',
+                                    marginBottom: '0.6rem', position: 'relative'
+                                }}>
+                                    {car.img ? <img src={car.img} alt="car" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#333', fontSize: '0.7rem' }}>NO IMAGE</div>}
                                 </div>
-                                {car.img && <img src={car.img} alt="Preview" style={{ height: 60, marginTop: '0.5rem', borderRadius: 4, objectFit: 'cover' }} />}
+                                <button
+                                    onClick={() => {
+                                        const fileInput = document.createElement('input'); fileInput.type = 'file'; fileInput.accept = 'image/*';
+                                        fileInput.onchange = async (e: any) => {
+                                            const file = e.target.files[0]; if (!file) return;
+                                            const formData = new FormData(); formData.append('image', file);
+                                            try {
+                                                const res = await fetch(`${NC_API}/upload`, { method: 'POST', body: formData });
+                                                const data = await res.json(); if (data.url) updateCar(i, 'img', data.url);
+                                            } catch (err) { alert('Upload failed!'); }
+                                        };
+                                        fileInput.click();
+                                    }}
+                                    style={{ width: '100%', background: '#3b82f6', color: '#fff', border: 'none', padding: '0.5rem', borderRadius: 10, cursor: 'pointer', fontSize: '0.75rem', fontWeight: 700, transition: 'background 0.2s' }}
+                                    onMouseEnter={e => e.currentTarget.style.background = '#2563eb'}
+                                    onMouseLeave={e => e.currentTarget.style.background = '#3b82f6'}
+                                >🖼️ تغيير الصورة</button>
+
+                                {/* Mini Gallery */}
+                                <div style={{ marginTop: '1rem' }}>
+                                    <div style={{ fontSize: '0.65rem', color: '#666', marginBottom: 6, fontWeight: 800, textAlign: 'center' }}>GALLERY ({car.images?.length || 0})</div>
+                                    <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
+                                        {car.images?.slice(0, 3).map((imgUrl: string, idx: number) => (
+                                            <div key={idx} style={{ width: 30, height: 30, borderRadius: 6, overflow: 'hidden', border: '1px solid #333' }}>
+                                                <img src={imgUrl} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                            </div>
+                                        ))}
+                                        {car.images?.length > 3 && <div style={{ width: 30, height: 30, background: '#222', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.6rem', color: '#aaa' }}>+{car.images.length - 3}</div>}
+                                    </div>
+                                    <button onClick={() => {
+                                        const fileInput = document.createElement('input'); fileInput.type = 'file'; fileInput.accept = 'image/*';
+                                        fileInput.onchange = async (e: any) => {
+                                            const file = e.target.files[0]; if (!file) return;
+                                            const formData = new FormData(); formData.append('image', file);
+                                            try {
+                                                const res = await fetch(`${NC_API}/upload`, { method: 'POST', body: formData });
+                                                const data = await res.json();
+                                                if (data.url) updateCar(i, 'images', [...(car.images || []), data.url]);
+                                            } catch (err) { alert('Upload failed!'); }
+                                        };
+                                        fileInput.click();
+                                    }} style={{ width: '100%', marginTop: 6, background: '#222', color: '#aaa', border: '1px solid #333', padding: '0.3rem', borderRadius: 6, cursor: 'pointer', fontSize: '0.6rem' }}>+ صورة</button>
+                                </div>
                             </div>
-                            <div>
-                                <label style={{ display: 'block', fontSize: '0.8rem', color: '#888', marginBottom: 4 }}>الفئة (Category)</label>
-                                <input type="text" value={car.category} onChange={e => updateCar(i, 'category', e.target.value)} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #444', color: '#fff', borderRadius: 4 }} />
-                            </div>
-                            <div>
-                                <label style={{ display: 'block', fontSize: '0.8rem', color: '#888', marginBottom: 4 }}>الشارة (Badge)</label>
-                                <input type="text" value={car.badge} onChange={e => updateCar(i, 'badge', e.target.value)} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #444', color: '#fff', borderRadius: 4 }} />
+
+                            {/* RIGHT: Detailed Inputs Grid */}
+                            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                {/* Multilingual Name */}
+                                <div style={{ background: '#1e1e1e', padding: '0.8rem', borderRadius: 14, border: '1px solid #222' }}>
+                                    <label style={{ display: 'block', fontSize: '0.7rem', color: '#d4af37', marginBottom: 8, fontWeight: 900 }}>
+                                        <span style={{ fontSize: '1.2rem', verticalAlign: 'middle', marginLeft: '6px' }}>🏷️</span> الاسم (AR / FR / EN)
+                                    </label>
+                                    <div style={{ display: 'flex', gap: '0.4rem' }}>
+                                        <input type="text" placeholder="AR" value={typeof car.name === 'object' ? car.name.ar : car.name} onChange={e => updateCar(i, 'name', typeof car.name === 'object' ? { ...car.name, ar: e.target.value } : { ar: e.target.value, fr: car.name, en: car.name })} style={{ flex: 1, padding: '0.5rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.75rem' }} />
+                                        <input type="text" placeholder="FR" value={typeof car.name === 'object' ? car.name.fr : ''} onChange={e => updateCar(i, 'name', typeof car.name === 'object' ? { ...car.name, fr: e.target.value } : { ar: car.name, fr: e.target.value, en: car.name })} style={{ flex: 1, padding: '0.5rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.75rem' }} />
+                                        <input type="text" placeholder="EN" value={typeof car.name === 'object' ? car.name.en : ''} onChange={e => updateCar(i, 'name', typeof car.name === 'object' ? { ...car.name, en: e.target.value } : { ar: car.name, fr: car.name, en: e.target.value })} style={{ flex: 1, padding: '0.5rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.75rem' }} />
+                                    </div>
+                                </div>
+
+                                {/* Multilingual Subtitle */}
+                                <div style={{ background: '#1e1e1e', padding: '0.8rem', borderRadius: 14, border: '1px solid #222' }}>
+                                    <label style={{ display: 'block', fontSize: '0.7rem', color: '#d4af37', marginBottom: 8, fontWeight: 900 }}>
+                                        <span style={{ fontSize: '1.2rem', verticalAlign: 'middle', marginLeft: '6px' }}>📄</span> الوصف (AR / FR / EN)
+                                    </label>
+                                    <div style={{ display: 'flex', gap: '0.4rem' }}>
+                                        <input type="text" placeholder="AR" value={typeof car.subtitle === 'object' ? car.subtitle.ar : car.subtitle} onChange={e => updateCar(i, 'subtitle', typeof car.subtitle === 'object' ? { ...car.subtitle, ar: e.target.value } : { ar: e.target.value, fr: car.subtitle, en: car.subtitle })} style={{ flex: 1, padding: '0.5rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.75rem' }} />
+                                        <input type="text" placeholder="FR" value={typeof car.subtitle === 'object' ? car.subtitle.fr : ''} onChange={e => updateCar(i, 'subtitle', typeof car.subtitle === 'object' ? { ...car.subtitle, fr: e.target.value } : { ar: car.subtitle, fr: e.target.value, en: car.subtitle })} style={{ flex: 1, padding: '0.5rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.75rem' }} />
+                                        <input type="text" placeholder="EN" value={typeof car.subtitle === 'object' ? car.subtitle.en : ''} onChange={e => updateCar(i, 'subtitle', typeof car.subtitle === 'object' ? { ...car.subtitle, en: e.target.value } : { ar: car.subtitle, fr: car.subtitle, en: e.target.value })} style={{ flex: 1, padding: '0.5rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.75rem' }} />
+                                    </div>
+                                </div>
+
+                                {/* Symmetry Grid for small inputs */}
+                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem' }}>
+                                    <div className="field">
+                                        <label style={{ display: 'block', fontSize: '0.65rem', color: '#666', marginBottom: 4 }}>
+                                            <span style={{ fontSize: '1.1rem', verticalAlign: 'middle', marginLeft: '4px' }}>💸</span> السعر (DH)
+                                        </label>
+                                        <input type="number" value={car.price} onChange={e => updateCar(i, 'price', Number(e.target.value))} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.8rem' }} />
+                                    </div>
+                                    <div className="field">
+                                        <label style={{ display: 'block', fontSize: '0.65rem', color: '#666', marginBottom: 4 }}>
+                                            <span style={{ fontSize: '1.1rem', verticalAlign: 'middle', marginLeft: '4px' }}>📌</span> الصنف
+                                        </label>
+                                        <input type="text" value={car.category} placeholder="SUV / VIP" onChange={e => updateCar(i, 'category', e.target.value)} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.8rem' }} />
+                                    </div>
+                                    <div className="field">
+                                        <label style={{ display: 'block', fontSize: '0.65rem', color: '#666', marginBottom: 4 }}>
+                                            <span style={{ fontSize: '1.1rem', verticalAlign: 'middle', marginLeft: '4px' }}>🏎️</span> العدد
+                                        </label>
+                                        <input type="number" value={car.count || 0} onChange={e => updateCar(i, 'count', Number(e.target.value))} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.8rem' }} />
+                                    </div>
+                                    <div className="field">
+                                        <label style={{ display: 'block', fontSize: '0.65rem', color: '#666', marginBottom: 4 }}>
+                                            <span style={{ fontSize: '1.1rem', verticalAlign: 'middle', marginLeft: '4px' }}>⛽</span> الوقود
+                                        </label>
+                                        <select value={car.fuel || 'diesel'} onChange={e => updateCar(i, 'fuel', e.target.value)} style={{ width: '100%', padding: '0.55rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.8rem' }}>
+                                            <option value="diesel">ديزل</option>
+                                            <option value="petrol">بنزين</option>
+                                        </select>
+                                    </div>
+                                    <div className="field" style={{ gridColumn: 'span 2' }}>
+                                        <label style={{ display: 'block', fontSize: '0.65rem', color: '#666', marginBottom: 4 }}>
+                                            <span style={{ fontSize: '1.1rem', verticalAlign: 'middle', marginLeft: '4px' }}>🏆</span> العلامة (Badge)
+                                        </label>
+                                        <input type="text" value={car.badge} placeholder="NEW / LUXURY" onChange={e => updateCar(i, 'badge', e.target.value)} style={{ width: '100%', padding: '0.6rem', background: '#000', border: '1px solid #333', color: '#fff', borderRadius: 8, fontSize: '0.8rem' }} />
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        {/* Specs Editor */}
-                        <div style={{ background: '#222', padding: '1rem', borderRadius: 6, border: '1px solid #444' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                                <label style={{ fontSize: '0.9rem', color: '#ccc', fontWeight: 'bold' }}>⚙️ المواصفات (Specs - e.g. Diesel, Manual, Seats)</label>
+                        {/* BOTTOM: Specs Section (Compact) */}
+                        <div style={{ marginTop: '1.2rem', padding: '1rem', background: '#0a0a0a', borderRadius: 16, border: '1px solid rgba(255,255,255,0.03)' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.8rem', alignItems: 'center' }}>
+                                <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#555' }}>
+                                    <span style={{ fontSize: '1.1rem', verticalAlign: 'middle', marginLeft: '4px' }}>⚙️</span> الخصائص التقنية
+                                </span>
+
                                 <button onClick={() => {
-                                    const newSpecs = [...(car.specs || []), { label: 'جديد', value: '...' }];
+                                    const newSpecs = [...(car.specs || []), { label: '', value: '' }];
                                     updateCar(i, 'specs', newSpecs);
-                                }} style={{ background: '#22c55e', color: '#fff', border: 'none', padding: '0.3rem 0.6rem', borderRadius: 4, cursor: 'pointer', fontSize: '0.8rem' }}>
-                                    + إضافة مواصفة
-                                </button>
+                                }} style={{ background: 'rgba(255,255,255,0.03)', color: '#888', border: '1px solid #333', padding: '0.3rem 0.6rem', borderRadius: 8, cursor: 'pointer', fontSize: '0.65rem' }}>+ إضافة</button>
                             </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                                {car.specs && car.specs.map((spec: any, specIndex: number) => (
-                                    <div key={specIndex} style={{ display: 'flex', gap: '0.5rem', background: '#000', padding: '0.5rem', borderRadius: 4, border: '1px solid #333' }}>
-                                        <input
-                                            type="text"
-                                            value={spec.label}
-                                            placeholder="العنوان (Label)"
-                                            onChange={e => {
-                                                const newSpecs = [...car.specs];
-                                                newSpecs[specIndex].label = e.target.value;
-                                                updateCar(i, 'specs', newSpecs);
-                                            }}
-                                            style={{ flex: 1, padding: '0.4rem', background: '#111', border: '1px solid #444', color: '#fff', borderRadius: 4 }}
-                                        />
-                                        <input
-                                            type="text"
-                                            value={spec.value}
-                                            placeholder="القيمة (Value)"
-                                            onChange={e => {
-                                                const newSpecs = [...car.specs];
-                                                newSpecs[specIndex].value = e.target.value;
-                                                updateCar(i, 'specs', newSpecs);
-                                            }}
-                                            style={{ flex: 1, padding: '0.4rem', background: '#111', border: '1px solid #444', color: '#fff', borderRadius: 4 }}
-                                        />
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
+                                {(car.specs || []).map((spec: any, sIdx: number) => (
+                                    <div key={sIdx} style={{ position: 'relative', display: 'flex', gap: '4px', background: '#111', padding: '0.4rem', borderRadius: 10, border: '1px solid #222' }}>
+                                        <input type="text" placeholder="السمة" value={typeof spec.label === 'object' ? spec.label.ar : spec.label} onChange={e => {
+                                            const newSpecs = [...car.specs]; newSpecs[sIdx].label = e.target.value; updateCar(i, 'specs', newSpecs);
+                                        }} style={{ width: '40%', background: 'transparent', border: 'none', color: '#666', fontSize: '0.65rem', outline: 'none' }} />
+                                        <input type="text" placeholder="القيمة" value={typeof spec.value === 'object' ? spec.value.ar : spec.value} onChange={e => {
+                                            const newSpecs = [...car.specs]; newSpecs[sIdx].value = e.target.value; updateCar(i, 'specs', newSpecs);
+                                        }} style={{ width: '60%', background: 'transparent', border: 'none', color: '#fff', fontSize: '0.75rem', fontWeight: 'bold', outline: 'none' }} />
                                         <button onClick={() => {
-                                            const newSpecs = car.specs.filter((_: any, idx: number) => idx !== specIndex);
-                                            updateCar(i, 'specs', newSpecs);
-                                        }} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '0 0.5rem', borderRadius: 4, cursor: 'pointer' }}>✕</button>
+                                            const newSpecs = car.specs.filter((_: any, idx: number) => idx !== sIdx); updateCar(i, 'specs', newSpecs);
+                                        }} style={{ background: 'none', border: 'none', color: '#444', cursor: 'pointer', fontSize: '0.8rem' }}>✕</button>
                                     </div>
                                 ))}
-                                {(!car.specs || car.specs.length === 0) && <div style={{ color: '#666', fontSize: '0.8rem' }}>لا توجد مواصفات (No specs added)</div>}
-                            </div>
-                        </div>
-
-                        {/* Gallery Editor */}
-                        <div style={{ background: '#222', padding: '1rem', borderRadius: 6, border: '1px solid #444', marginTop: '1rem' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                                <label style={{ fontSize: '0.9rem', color: '#ccc', fontWeight: 'bold' }}>📸 معرض الصور الإضافية (Gallery)</label>
-                                <button onClick={() => {
-                                    const newImages = [...(car.images || []), ''];
-                                    updateCar(i, 'images', newImages);
-                                }} style={{ background: '#22c55e', color: '#fff', border: 'none', padding: '0.3rem 0.6rem', borderRadius: 4, cursor: 'pointer', fontSize: '0.8rem' }}>
-                                    + إضافة صورة
-                                </button>
-                            </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                {car.images && car.images.map((imgUrl: string, imgIndex: number) => (
-                                    <div key={imgIndex} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                                        <input
-                                            type="text"
-                                            value={imgUrl}
-                                            placeholder="Image URL / Path..."
-                                            onChange={e => {
-                                                const newImages = [...car.images];
-                                                newImages[imgIndex] = e.target.value;
-                                                updateCar(i, 'images', newImages);
-                                            }}
-                                            style={{ flex: 1, padding: '0.4rem', background: '#111', border: '1px solid #444', color: '#fff', borderRadius: 4 }}
-                                        />
-                                        <button
-                                            onClick={() => {
-                                                const fileInput = document.createElement('input');
-                                                fileInput.type = 'file';
-                                                fileInput.accept = 'image/*';
-                                                fileInput.onchange = async (e: any) => {
-                                                    const file = e.target.files[0];
-                                                    if (!file) return;
-                                                    const formData = new FormData();
-                                                    formData.append('image', file);
-                                                    try {
-                                                        const res = await fetch('/api/upload', {
-                                                            method: 'POST',
-                                                            body: formData
-                                                        });
-
-                                                        const data = await res.json();
-                                                        if (data.url) {
-                                                            const newImages = [...car.images];
-                                                            newImages[imgIndex] = data.url;
-                                                            updateCar(i, 'images', newImages);
-                                                        }
-                                                    } catch (err) {
-                                                        alert('Upload failed!');
-                                                    }
-                                                };
-                                                fileInput.click();
-                                            }}
-                                            style={{ background: '#3b82f6', color: '#fff', border: 'none', padding: '0.4rem 0.8rem', borderRadius: 4, cursor: 'pointer', fontSize: '0.8rem' }}
-                                        >
-                                            تحميل (Upload)
-                                        </button>
-                                        {imgUrl && <img src={imgUrl} alt="preview" style={{ width: 40, height: 40, objectFit: 'cover', borderRadius: 4 }} />}
-                                        <button onClick={() => {
-                                            const newImages = car.images.filter((_: any, idx: number) => idx !== imgIndex);
-                                            updateCar(i, 'images', newImages);
-                                        }} style={{ background: '#ef4444', color: '#fff', border: 'none', padding: '0.4rem 0.6rem', borderRadius: 4, cursor: 'pointer' }}>✕</button>
-                                    </div>
-                                ))}
-                                {(!car.images || car.images.length === 0) && <div style={{ color: '#666', fontSize: '0.8rem' }}>لا توجد صور إضافية (No additional images)</div>}
                             </div>
                         </div>
                     </div>
                 ))}
             </div>
+
         </section>
     );
 }
+

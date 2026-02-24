@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "start": "concurrently \"npm run dev\" \"node backend/server.cjs\"",
     "build": "tsc -b && vite build",
+    "start": "node backend/server.cjs",
+    "dev:all": "concurrently \"npm run dev\" \"node backend/server.cjs\"",
     "lint": "eslint .",
     "preview": "vite preview"
   },
