@@ -1,8 +1,8 @@
 {
   "phones": {
-    "phone1": "+212608028793",
-    "phone2": "+212661944288",
-    "phone3": "+212601102161"
+    "phone1": "+212643468996",
+    "phone2": "+212643468996",
+    "phone3": "+212643468996"
   },
   "fleet": [
     {
@@ -28,16 +28,19 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "count": 2,
-      "fuel": "diesel"
+      "fuel": "both",
+      "images": [
+        "/uploads/1771988207716-Capture_d'Ã©cran_2026-02-25_022055.png"
+      ],
+      "places": 5,
+      "valises": 4,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 101,
@@ -52,16 +55,12 @@
         "en": "Economic and popular"
       },
       "category": "سيارة ترويجية",
-      "price": 200,
+      "price": 250,
       "img": "/uploads/1771792668421-Screenshot_63.png",
       "specs": [
         {
           "label": "الناقل",
           "value": "أوتو/يدوي"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
         },
         {
           "label": "الأمان",
@@ -71,7 +70,11 @@
       "color": "#dc2626",
       "badge": "💰 اقتصادية",
       "count": 5,
-      "fuel": "diesel"
+      "fuel": "both",
+      "places": 4,
+      "valises": 2,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 102,
@@ -86,7 +89,7 @@
         "en": "Italian style icon"
       },
       "category": "سيارة ترويجية",
-      "price": 220,
+      "price": 250,
       "img": "/uploads/1771957447823-ChatGPT_Image_24_fÃ©vr._2026,_18_23_53.png",
       "specs": [
         {
@@ -94,19 +97,21 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "color": "#facc15",
-      "images": [],
+      "images": [
+        "/uploads/1771992170334-Screenshot_27.png"
+      ],
       "badge": "⭐ الأكثر إيجاراً",
       "count": 4,
-      "fuel": "diesel"
+      "fuel": "petrol",
+      "places": 4,
+      "valises": 2,
+      "portes": 3,
+      "clim": "A/C"
     },
     {
       "id": 1771794312740,
@@ -128,11 +133,7 @@
       "specs": [
         {
           "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
+          "value": "يدوي"
         },
         {
           "label": "الأمان",
@@ -140,7 +141,11 @@
         }
       ],
       "count": 10,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 6,
@@ -164,10 +169,6 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
@@ -175,7 +176,11 @@
       "color": "#eab308",
       "images": [],
       "count": 15,
-      "fuel": "diesel"
+      "fuel": "both",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 7,
@@ -196,11 +201,7 @@
       "specs": [
         {
           "label": "الناقل",
-          "value": "أوتو/يدوي"
-        },
-        {
-          "label": "المحرك",
-          "value": "ديزل"
+          "value": "يدوي"
         },
         {
           "label": "الأمان",
@@ -208,8 +209,12 @@
         }
       ],
       "color": "#ec4899",
-      "count": 5,
-      "fuel": "diesel"
+      "count": 0,
+      "fuel": "diesel",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 8,
@@ -233,10 +238,6 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
@@ -244,7 +245,11 @@
       "color": "#14b8a6",
       "images": [],
       "count": 5,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "places": 5,
+      "valises": 4,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 1771792773002,
@@ -269,16 +274,16 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "count": 2,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "places": 5,
+      "valises": 4,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 5,
@@ -302,10 +307,6 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
@@ -313,7 +314,11 @@
       "color": "#d4af37",
       "images": [],
       "count": 10,
-      "fuel": "diesel"
+      "fuel": "both",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "Climatisé"
     },
     {
       "id": 4,
@@ -337,17 +342,17 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "color": "#c2410c",
       "count": 5,
-      "fuel": "diesel"
+      "fuel": "both",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 1771812063637,
@@ -372,16 +377,16 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "count": 10,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 3,
@@ -405,17 +410,17 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "color": "#2563eb",
       "count": 5,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 1771812146225,
@@ -440,16 +445,16 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "count": 5,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "Climatisé"
     },
     {
       "id": 2,
@@ -473,17 +478,17 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "color": "#7c3aed",
       "count": 2,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "places": 5,
+      "valises": 3,
+      "portes": 5,
+      "clim": "A/C"
     },
     {
       "id": 1771812095173,
@@ -499,7 +504,7 @@
       },
       "category": "SUV فاخرة",
       "badge": "🌟 جديد 2026",
-      "price": 750,
+      "price": 800,
       "img": "/uploads/1771814171898-Screenshot_72.png",
       "color": "#6366f1",
       "specs": [
@@ -508,16 +513,16 @@
           "value": "أوتو/يدوي"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "ABS/ESP"
         }
       ],
       "count": 3,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "clim": "A/C",
+      "places": 5,
+      "valises": 4,
+      "portes": 4
     },
     {
       "id": 1,
@@ -541,17 +546,17 @@
           "value": "أوتوماتيك"
         },
         {
-          "label": "المحرك",
-          "value": "ديزل"
-        },
-        {
           "label": "الأمان",
           "value": "VIP"
         }
       ],
       "color": "#059669",
       "count": 2,
-      "fuel": "diesel"
+      "fuel": "diesel",
+      "places": 6,
+      "valises": 4,
+      "portes": 5,
+      "clim": "A/C"
     }
   ],
   "promoCars": [
@@ -602,7 +607,7 @@
         "en": "Italian style icon"
       },
       "category": "سيارة ترويجية",
-      "price": 200,
+      "price": 180,
       "img": "/uploads/1771791546617-Screenshot_27.png",
       "specs": [
         {
@@ -638,7 +643,7 @@
       },
       "category": "Luxury",
       "badge": "👑 مميزة",
-      "price": 960,
+      "price": 800,
       "img": "/uploads/1771792736226-Screenshot_65.png",
       "specs": [
         {
@@ -672,7 +677,7 @@
       },
       "category": "SUV فاخرة",
       "badge": "🌟 جديد 2026",
-      "price": 600,
+      "price": 550,
       "img": "/uploads/1771814171898-Screenshot_72.png",
       "color": "#6366f1",
       "specs": [

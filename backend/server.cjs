@@ -26,7 +26,14 @@ const storage = multer.diskStorage({
         cb(null, UPLOADS_PATH);
     },
     filename: function (req, file, cb) {
-        cb(null, Date.now() + '-' + file.originalname.replace(/\s+/g, '_'));
+        // Sanitize filename to avoid encoding issues (especially for Arabic/French characters)
+        const safeName = file.originalname
+            .toLowerCase()
+            .replace(/[^\x00-\x7F]/g, "") // Remove non-ASCII characters
+            .replace(/\s+/g, '_')         // Replace spaces with underscores
+            .replace(/[^a-z0-9._-]/g, ''); // Remove any other weird characters
+        const finalName = Date.now() + '-' + (safeName || 'image.png');
+        cb(null, finalName);
     }
 });
 const upload = multer({ storage: storage });
