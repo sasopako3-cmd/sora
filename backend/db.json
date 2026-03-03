@@ -4,6 +4,10 @@
     "phone2": "+212643468996",
     "phone3": "+212643468996"
   },
+  "contact": {
+    "address": "Tánger, N°21, Lotissement Pilipo, Bir Chifa",
+    "email": "norcoches.contact@gmail.com"
+  },
   "fleet": [
     {
       "id": 1771958808456,
@@ -20,7 +24,7 @@
       "category": "فخمة",
       "badge": "👑 مميزة",
       "price": 600,
-      "img": "/uploads/1771958820718-Capture_d'Ã©cran_2026-02-24_184632.png",
+      "img": "/images/cupra.png",
       "color": "#d4af37",
       "specs": [
         {
@@ -128,7 +132,7 @@
       "category": "اقتصادية",
       "badge": "⭐ الأكثر إيجاراً",
       "price": 240,
-      "img": "/uploads/1771794376456-Screenshot_67.png",
+      "img": "/uploads/1772147047010-screenshot_5.png",
       "color": "#d4af37",
       "specs": [
         {
@@ -197,7 +201,7 @@
       "category": "مدينة",
       "badge": "🏙️ حضرية",
       "price": 250,
-      "img": "/uploads/1771792498188-Screenshot_62.png",
+      "img": "/uploads/1772147383356-screenshot_7.png",
       "specs": [
         {
           "label": "الناقل",
@@ -266,7 +270,7 @@
       "category": "اقتصادية",
       "badge": "⭐ الأكثر إيجاراً",
       "price": 250,
-      "img": "/uploads/1771792890450-Screenshot_66.png",
+      "img": "/uploads/1772147487553-screenshot_8.png",
       "color": "#d4af37",
       "specs": [
         {
@@ -300,7 +304,7 @@
       "category": "مدينة",
       "badge": "✨ تصميم فاخر",
       "price": 300,
-      "img": "/uploads/1771957324611-Screenshot_49.png",
+      "img": "/images/peugeot.png",
       "specs": [
         {
           "label": "الناقل",
@@ -335,7 +339,7 @@
       "category": "مدمجة",
       "badge": "⚡ رياضية",
       "price": 350,
-      "img": "/uploads/1771792622058-Screenshot_64.png",
+      "img": "/images/seat.png",
       "specs": [
         {
           "label": "الناقل",
@@ -403,7 +407,7 @@
       "category": "SUV",
       "badge": "🔥 الأكثر طلباً",
       "price": 400,
-      "img": "/uploads/1771792311245-Screenshot_60.png",
+      "img": "/uploads/1772147681831-screenshot_9.png",
       "specs": [
         {
           "label": "الناقل",
@@ -471,7 +475,7 @@
       "category": "رياضية",
       "badge": "🇩🇪 ألماني",
       "price": 550,
-      "img": "/uploads/1771792350251-Screenshot_61.png",
+      "img": "/uploads/1772147843316-screenshot_10.png",
       "specs": [
         {
           "label": "الناقل",
@@ -505,7 +509,7 @@
       "category": "SUV فاخرة",
       "badge": "🌟 جديد 2026",
       "price": 800,
-      "img": "/uploads/1771814171898-Screenshot_72.png",
+      "img": "/uploads/1772147859102-screenshot_72.png",
       "color": "#6366f1",
       "specs": [
         {
@@ -539,7 +543,7 @@
       "category": "Luxury",
       "badge": "👑 مميزة",
       "price": 1200,
-      "img": "/uploads/1771792736226-Screenshot_65.png",
+      "img": "/images/rangerover.png",
       "specs": [
         {
           "label": "الناقل",
@@ -608,7 +612,7 @@
       },
       "category": "سيارة ترويجية",
       "price": 180,
-      "img": "/uploads/1771791546617-Screenshot_27.png",
+      "img": "/uploads/1772148087348-screenshot_11.png",
       "specs": [
         {
           "label": "الناقل",
@@ -696,6 +700,47 @@
       ],
       "count": 3,
       "fuel": "diesel"
+    }
+  ],
+  "salesCars": [
+    {
+      "id": "sale-1",
+      "name": {
+        "ar": "كوبرا فورمينتور",
+        "fr": "Cupra Formentor",
+        "en": "Cupra Formentor"
+      },
+      "subtitle": {
+        "ar": "SUV فاخرة بسقف بانورامي",
+        "fr": "SUV Luxe Panoramique",
+        "en": "Luxury Panoramic SUV"
+      },
+      "category": "فخمة",
+      "badge": "👑 مميزة",
+      "price": 600,
+      "img": "/images/cupra.png",
+      "color": "#d4af37",
+      "specs": [
+        {
+          "label": "الناقل",
+          "value": "أوتو/يدوي"
+        },
+        {
+          "label": "الأمان",
+          "value": "ABS/ESP"
+        }
+      ],
+      "count": 2,
+      "fuel": "both",
+      "images": [
+        "/uploads/1771988207716-Capture_d'Ã©cran_2026-02-25_022055.png"
+      ],
+      "places": 5,
+      "valises": 4,
+      "portes": 5,
+      "clim": "A/C",
+      "year": 2022,
+      "kilometrage": 12000
     }
   ]
 }

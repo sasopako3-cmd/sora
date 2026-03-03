@@ -78,7 +78,7 @@ textarea {
 
 input:focus,
 textarea:focus {
-  border-color: #e6683c;
+  border-color: #d4af37;
   background: rgba(255, 255, 255, 0.08);
   outline: none;
 }
@@ -104,3 +104,5 @@ textarea:focus {
     display: none !important;
   }
 }
+
+@keyframes gold-shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } } @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } } html { scroll-behavior: smooth; } * { box-sizing: border-box; margin: 0; padding: 0; }

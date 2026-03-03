@@ -60,16 +60,16 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
                             position: 'absolute', inset: '12px',
                             width: 'calc(100% - 24px)', height: 'calc(100% - 24px)',
                             objectFit: 'contain',
-                            filter: 'drop-shadow(0 0 12px rgba(230,0,0,0.5))',
+                            filter: 'drop-shadow(0 0 12px rgba(212,175,55,0.5))',
                         }} />
                     </div>
-                    <div style={{ fontWeight: 900, fontSize: '1.6rem', color: '#e60000', letterSpacing: '1px', lineHeight: 1.2 }}>تانجيرينو كار</div>
-                    <div style={{ fontSize: '0.65rem', letterSpacing: '4px', color: 'rgba(255,255,255,0.4)', marginTop: 8, fontWeight: 800, textTransform: 'uppercase' }}>Tangerino Car - Tanger</div>
+                    <div style={{ fontWeight: 900, fontSize: '1.6rem', color: '#d4af37', letterSpacing: '1px', lineHeight: 1.2 }}>norcoches</div>
+                    <div style={{ fontSize: '0.65rem', letterSpacing: '4px', color: 'rgba(255,255,255,0.4)', marginTop: 8, fontWeight: 800, textTransform: 'uppercase' }}>norcoches - Tanger</div>
                 </div>
 
                 {/* Login card */}
                 <div style={{
-                    background: '#111', border: '1px solid rgba(230,0,0,0.2)',
+                    background: '#111', border: '1px solid rgba(212,175,55,0.2)',
                     borderRadius: 24, padding: '2.5rem 2rem',
                     boxShadow: '0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(230,0,0,0.05)',
                 }}>
@@ -140,7 +140,7 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
 
                         <button type="submit" style={{
                             marginTop: '0.5rem', padding: '1rem', borderRadius: 12, border: 'none',
-                            background: 'linear-gradient(45deg, #b30000, #e60000)',
+                            background: 'linear-gradient(45deg, #b8860b, #e60000)',
                             color: '#fff', fontWeight: 900, fontSize: '1rem',
                             cursor: 'pointer', fontFamily: "'Cairo', sans-serif",
                             boxShadow: '0 8px 24px rgba(230,0,0,0.25)',
@@ -237,7 +237,7 @@ export default function Admin() {
             <div style={{
                 position: 'sticky', top: 0, zIndex: 100,
                 background: 'rgba(10,10,10,0.8)', backdropFilter: 'blur(15px)',
-                borderBottom: '1px solid rgba(230,0,0,0.2)',
+                borderBottom: '1px solid rgba(212,175,55,0.2)',
                 padding: '1rem 2rem'
             }}>
                 <div className="admin-header-flex" style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -254,13 +254,13 @@ export default function Admin() {
                             onClick={() => document.getElementById('promo-section')?.scrollIntoView({ behavior: 'smooth' })}
                             style={{
                                 display: 'flex', alignItems: 'center', gap: '6px',
-                                background: 'rgba(230,0,0,0.1)', padding: '6px 12px',
+                                background: 'rgba(212,175,55,0.1)', padding: '6px 12px',
                                 borderRadius: '100px', cursor: 'pointer',
-                                transition: 'all 0.3s', border: '1px solid rgba(230,0,0,0.2)',
+                                transition: 'all 0.3s', border: '1px solid rgba(212,175,55,0.2)',
                                 position: 'relative'
                             }}
-                            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(230,0,0,0.2)'; e.currentTarget.style.transform = 'scale(1.05)'; }}
-                            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(230,0,0,0.1)'; e.currentTarget.style.transform = 'scale(1)'; }}
+                            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(212,175,55,0.2)'; e.currentTarget.style.transform = 'scale(1.05)'; }}
+                            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(212,175,55,0.1)'; e.currentTarget.style.transform = 'scale(1)'; }}
                         >
                             <span style={{ fontSize: '1.2rem', animation: 'pulse 2s infinite' }}>🎁</span>
                             <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#ff4d4d' }}>{data.promoCars.length}</span>
@@ -273,10 +273,10 @@ export default function Admin() {
                             className="save-btn"
                             disabled={saving}
                             style={{
-                                background: 'linear-gradient(45deg, #b30000, #e60000)',
+                                background: 'linear-gradient(45deg, #b8860b, #e60000)',
                                 color: '#fff', border: 'none', padding: '0.8rem 1.8rem',
                                 borderRadius: 12, fontWeight: 900, cursor: 'pointer',
-                                boxShadow: '0 8px 24px rgba(230,0,0,0.3)',
+                                boxShadow: '0 8px 24px rgba(212,175,55,0.3)',
                                 transition: 'all 0.3s'
                             }}
                         >
@@ -342,7 +342,7 @@ export default function Admin() {
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(1, 1fr)', gap: '1.5rem', marginBottom: '2rem' }}>
                         <div>
-                            <label style={{ display: 'block', marginBottom: '0.6rem', color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', fontWeight: 700 }}>اسم الوكالة (مثال: TANGERINO CAR)</label>
+                            <label style={{ display: 'block', marginBottom: '0.6rem', color: 'rgba(255,255,255,0.4)', fontSize: '0.85rem', fontWeight: 700 }}>اسم الوكالة (مثال: norcoches)</label>
                             <input
                                 type="text"
                                 value={data.storeName || ''}
@@ -351,7 +351,7 @@ export default function Admin() {
                                     width: '100%', padding: '1rem', background: '#000',
                                     border: '1px solid #222', color: '#fff', borderRadius: 12, outline: 'none'
                                 }}
-                                placeholder="TANGERINO CAR"
+                                placeholder="norcoches"
                             />
                         </div>
                     </div>
@@ -499,9 +499,9 @@ function CarListEditor({ title, cars, onChange, customAction }: { title: string,
                                     <button
                                         onClick={() => customAction.onClick(car, i)}
                                         title={customAction.label}
-                                        style={{ background: 'rgba(230,0,0,0.1)', border: '1px solid rgba(230,0,0,0.3)', color: '#e60000', width: 34, height: 34, borderRadius: 10, cursor: 'pointer', transition: 'all 0.2s' }}
-                                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(230,0,0,0.2)'}
-                                        onMouseLeave={e => e.currentTarget.style.background = 'rgba(230,0,0,0.1)'}
+                                        style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)', color: '#e60000', width: 34, height: 34, borderRadius: 10, cursor: 'pointer', transition: 'all 0.2s' }}
+                                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(212,175,55,0.2)'}
+                                        onMouseLeave={e => e.currentTarget.style.background = 'rgba(212,175,55,0.1)'}
                                     >⭐</button>
                                 )}
                                 <button onClick={() => removeCar(i)} title="حذف" style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', color: '#f87171', width: 34, height: 34, borderRadius: 10, cursor: 'pointer', transition: 'all 0.2s' }}
@@ -595,7 +595,7 @@ function CarListEditor({ title, cars, onChange, customAction }: { title: string,
                                             };
                                             fi.click();
                                         }}
-                                        style={{ width: '100%', marginTop: 6, background: 'linear-gradient(45deg,#b30000,#e60000)', color: '#fff', border: 'none', padding: '0.45rem', borderRadius: 8, cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700 }}
+                                        style={{ width: '100%', marginTop: 6, background: 'linear-gradient(45deg,#b8860b,#e60000)', color: '#fff', border: 'none', padding: '0.45rem', borderRadius: 8, cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700 }}
                                     >➕ إضافة صور للمعرض</button>
                                 </div>
                             </div>

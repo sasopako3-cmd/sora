@@ -41,18 +41,23 @@ const upload = multer({ storage: storage });
 // Helper to read DB
 const readDB = () => {
     try {
-        return JSON.parse(fs.readFileSync(DB_FILE, 'utf-8'));
+        const data = JSON.parse(fs.readFileSync(DB_FILE, 'utf-8'));
+        console.log(`[DB] Successfully read database from ${DB_FILE}. Fleet size: ${data.fleet?.length || 0}`);
+        return data;
     } catch (e) {
+        console.error(`[DB] ERROR reading database: ${e.message}`);
         return { fleet: [], promoCars: [], phones: { phone1: "", phone2: "", phone3: "" } };
     }
 };
 
 const writeDB = (data) => {
     fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+    console.log(`[DB] Database updated.`);
 };
 
 // GET data
 app.get('/api/data', (req, res) => {
+    console.log(`[API] GET /api/data from ${req.ip}`);
     res.json(readDB());
 });
 
@@ -75,7 +80,7 @@ app.post('/api/upload', upload.single('image'), (req, res) => {
 });
 
 // Catch-all for React SPA (must be last)
-app.get('*', (req, res) => {
+app.get(/(.*)/, (req, res) => {
     const indexPath = path.join(__dirname, '..', 'dist', 'index.html');
     if (fs.existsSync(indexPath)) {
         res.sendFile(indexPath);

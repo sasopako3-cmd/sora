@@ -1,7 +1,7 @@
 :root {
-    --primary: #e60000;
-    --primary-dark: #b30000;
-    --primary-light: #ff3333;
+    --primary: #d4af37;
+    --primary-dark: #b8860b;
+    --primary-light: #f1c40f;
     --black: #050505;
     --dark-grey: #121212;
     --white: #ffffff;
@@ -19,7 +19,7 @@ body {
 }
 
 .vip-gradient-text {
-    background: linear-gradient(to right, #ff0000, #ff6666, #ff0000);
+    background: linear-gradient(to right, #b8860b, #d4af37, #b8860b);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -39,19 +39,19 @@ body {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-transform: uppercase;
     letter-spacing: 2px;
-    box-shadow: 0 4px 15px rgba(230, 0, 0, 0.2);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
 }
 
 .primary-button:hover {
     transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 12px 25px rgba(230, 0, 0, 0.4);
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
     filter: brightness(1.2);
 }
 
 .glass-nav {
     background: rgba(5, 5, 5, 0.85);
     backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(230, 0, 0, 0.15);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
     position: fixed;
     top: 0;
     width: 100%;
@@ -87,7 +87,7 @@ body {
 .car-card:hover {
     transform: translateY(-10px);
     border-color: var(--primary);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(230, 0, 0, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.1);
 }
 
 .car-card img {
